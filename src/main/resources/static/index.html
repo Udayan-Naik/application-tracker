@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Applications</title>
+  <style>
+    :root {
+      --bg: #f5f6f8;
+      --card: #ffffff;
+      --text: #1f2933;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --in-progress: #2563eb;
+      --rejected: #dc2626;
+      --other: #6b7280;
+      --row-hover: #f9fafb;
+      --detail-bg: #fbfbfc;
+      --th-bg: #f9fafb;
+      color-scheme: light;
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --card: #171a21;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --border: #2a2f3a;
+      --accent: #60a5fa;
+      --in-progress: #3b82f6;
+      --rejected: #f87171;
+      --other: #6b7280;
+      --row-hover: #1d212b;
+      --detail-bg: #13161d;
+      --th-bg: #1d212b;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      padding: 20px 28px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .theme-toggle {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+    h1 { font-size: 22px; margin: 0; }
+    main { padding: 16px 28px 40px; }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .card .label { font-size: 13px; color: var(--muted); }
+    .card .value { font-size: 26px; font-weight: 600; margin-top: 4px; }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .toolbar input, .toolbar select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      background: var(--card);
+    }
+    .toolbar input { flex: 1; min-width: 220px; }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: var(--th-bg);
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+    }
+    tr.job { cursor: pointer; }
+    tr.job:hover { background: var(--row-hover); }
+    td.muted { color: var(--muted); }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--other);
+      white-space: nowrap;
+    }
+    .badge.in-progress { background: var(--in-progress); }
+    .badge.rejected { background: var(--rejected); }
+
+    .history { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+    .history li { margin-top: 2px; }
+    .details-row td { background: var(--detail-bg); }
+
+    .empty, .error {
+      padding: 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .error { color: var(--rejected); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Job Applications</h1>
+    <button id="theme-toggle" class="theme-toggle" type="button">Dark mode</button>
+  </header>
+  <main>
+    <section class="cards">
+      <div class="card"><div class="label">Total</div><div class="value" id="count-total">–</div></div>
+      <div class="card"><div class="label">In progress</div><div class="value" id="count-progress">–</div></div>
+      <div class="card"><div class="label">Rejected</div><div class="value" id="count-rejected">–</div></div>
+      <div class="card"><div class="label">Other</div><div class="value" id="count-other">–</div></div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="Search company, position, location…">
+      <select id="status-filter">
+        <option value="">All statuses</option>
+        <option value="APPLIED">In progress</option>
+        <option value="REJECTED">Rejected</option>
+        <option value="INTERVIEWING">Interviewing</option>
+        <option value="OFFER">Offer</option>
+        <option value="SAVED">Saved</option>
+      </select>
+    </section>
+
+    <section class="table-wrap">
+      <div id="status-line" class="empty">Loading…</div>
+      <table id="jobs" hidden>
+        <thead>
+          <tr>
+            <th data-sort="company">Company</th>
+            <th data-sort="title">Position</th>
+            <th data-sort="firstSeenAt">Applied</th>
+            <th data-sort="status">Status</th>
+            <th data-sort="experience">Experience</th>
+            <th data-sort="jobType">Job type</th>
+            <th data-sort="location">Location</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    // Apply the saved or system theme before the page paints, to avoid a flash.
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    })();
+  </script>
+  <script>
+    const LABELS = {
+      SAVED: "Saved",
+      APPLIED: "In progress",
+      INTERVIEWING: "Interviewing",
+      REJECTED: "Rejected",
+      OFFER: "Offer"
+    };
+    const BADGE_CLASS = { APPLIED: "in-progress", REJECTED: "rejected" };
+
+    let jobs = [];
+    let sortKey = "firstSeenAt";
+    let sortAsc = false;
+    const expanded = new Set();
+
+    const $ = id => document.getElementById(id);
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function formatDate(iso) {
+      if (!iso) return "";
+      return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "2-digit", year: "numeric" });
+    }
+
+    function formatDateTime(iso) {
+      return new Date(iso).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+    }
+
+    function statusBadge(status) {
+      return `<span class="badge ${BADGE_CLASS[status] || ""}">${esc(LABELS[status] || status)}</span>`;
+    }
+
+    function renderCards() {
+      const count = s => jobs.filter(j => j.status === s).length;
+      const progress = count("APPLIED");
+      const rejected = count("REJECTED");
+      $("count-total").textContent = jobs.length;
+      $("count-progress").textContent = progress;
+      $("count-rejected").textContent = rejected;
+      $("count-other").textContent = jobs.length - progress - rejected;
+    }
+
+    function visibleJobs() {
+      const q = $("search").value.trim().toLowerCase();
+      const status = $("status-filter").value;
+
+      let list = jobs.filter(j => {
+        if (status && j.status !== status) return false;
+        if (!q) return true;
+        return [j.company, j.title, j.location, j.experience, j.jobType]
+          .some(v => (v || "").toLowerCase().includes(q));
+      });
+
+      list.sort((a, b) => {
+        const av = (a[sortKey] ?? "").toString().toLowerCase();
+        const bv = (b[sortKey] ?? "").toString().toLowerCase();
+        if (av < bv) return sortAsc ? -1 : 1;
+        if (av > bv) return sortAsc ? 1 : -1;
+        return 0;
+      });
+      return list;
+    }
+
+    function renderTable() {
+      const list = visibleJobs();
+      const tbody = $("rows");
+      const status = $("status-line");
+
+      if (jobs.length === 0) {
+        status.textContent = "No applications yet.";
+        status.hidden = false;
+        $("jobs").hidden = true;
+        return;
+      }
+      if (list.length === 0) {
+        status.textContent = "No applications match the current filters.";
+        status.hidden = false;
+        $("jobs").hidden = true;
+        return;
+      }
+
+      status.hidden = true;
+      $("jobs").hidden = false;
+
+      tbody.innerHTML = list.map(j => {
+        const link = j.url
+          ? `<a href="${esc(j.url)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open</a>`
+          : "";
+        const main = `
+          <tr class="job" data-id="${esc(j.id)}">
+            <td>${esc(j.company)}</td>
+            <td>${esc(j.title)}</td>
+            <td class="muted">${esc(formatDate(j.firstSeenAt))}</td>
+            <td>${statusBadge(j.status)}</td>
+            <td class="muted">${esc(j.experience)}</td>
+            <td class="muted">${esc(j.jobType)}</td>
+            <td class="muted">${esc(j.location)}</td>
+            <td>${link}</td>
+          </tr>`;
+        if (!expanded.has(j.id)) return main;
+
+        const history = (j.history || []).map(h =>
+          `<li>${esc(LABELS[h.status] || h.status)} · ${esc(formatDateTime(h.changedAt))}</li>`
+        ).join("");
+        const details = `
+          <tr class="details-row">
+            <td colspan="8">
+              <strong>Source:</strong> ${esc(j.source || "")}
+              ${j.url ? ` · <a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.url)}</a>` : ""}
+              <ul class="history">${history || "<li>No history</li>"}</ul>
+            </td>
+          </tr>`;
+        return main + details;
+      }).join("");
+    }
+
+    function render() {
+      renderCards();
+      renderTable();
+    }
+
+    async function load() {
+      try {
+        const res = await fetch("/applications");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        jobs = await res.json();
+        render();
+      } catch (err) {
+        $("status-line").textContent = `Could not load applications: ${err.message}. Is the backend running?`;
+        $("status-line").className = "error";
+        $("status-line").hidden = false;
+        $("jobs").hidden = true;
+      }
+    }
+
+    function updateThemeButton() {
+      const dark = document.documentElement.getAttribute("data-theme") === "dark";
+      $("theme-toggle").textContent = dark ? "Light mode" : "Dark mode";
+    }
+
+    $("theme-toggle").addEventListener("click", () => {
+      const dark = document.documentElement.getAttribute("data-theme") !== "dark";
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      updateThemeButton();
+    });
+    updateThemeButton();
+
+    $("search").addEventListener("input", renderTable);
+    $("status-filter").addEventListener("change", renderTable);
+
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        sortAsc = sortKey === key ? !sortAsc : true;
+        sortKey = key;
+        renderTable();
+      });
+    });
+
+    $("rows").addEventListener("click", e => {
+      if (e.target.closest("a")) return;
+      const row = e.target.closest("tr.job");
+      if (!row) return;
+      const id = row.dataset.id;
+      expanded.has(id) ? expanded.delete(id) : expanded.add(id);
+      renderTable();
+    });
+
+    load();
+  </script>
+</body>
+</html>
