@@ -9,3 +9,4 @@ backup-*.sql
 .vscode/
 *.log
 .DS_Store
+handoff-docs/
