@@ -1,15 +1,41 @@
 <!DOCTYPE html>
-<html>
-<body style="width:320px; font-family:sans-serif; padding:10px;">
-  <h3>Job Tracker</h3>
-  <details>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Job Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">JT</span>
+      <div>
+        <h1>Job Tracker</h1>
+        <p class="subtitle">Log this application</p>
+      </div>
+    </div>
+  </header>
+
+  <details class="card token-card" id="tokenCard">
     <summary>API token</summary>
-    <input id="token" type="password" placeholder="Paste your API token" style="width:100%;">
-    <small>Saved in this browser only.</small>
+    <div class="token-body">
+      <input id="token" type="password" placeholder="Paste your API token" autocomplete="off">
+      <small class="hint">Saved in this browser only.</small>
+    </div>
   </details>
-  <div id="form">Loading...</div>
-  <button id="log" disabled>Log application</button>
-  <p id="status"></p>
+
+  <main>
+    <section class="card" id="form">
+      <p class="muted">Reading job details from this page…</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <button id="log" class="primary" disabled>Log application</button>
+  </footer>
+
   <script src="popup.js"></script>
 </body>
 </html>

@@ -1,11 +1,67 @@
-const form = document.getElementById("form");
-const logBtn = document.getElementById("log");
-const status = document.getElementById("status");
-const tokenInput = document.getElementById("token");
+const $ = (id) => document.getElementById(id);
+const form = $("form");
+const logBtn = $("log");
+const statusEl = $("status");
+const tokenInput = $("token");
 
+const STATUSES = ["Saved", "In progress", "Interviewing", "Rejected", "Offer"];
+const JOB_TYPES = ["Hybrid", "Remote", "On-site"];
+
+// Current choices for the two chip groups.
+const choice = { status: "In progress", jobType: "Hybrid" };
+
+function setStatus(text, kind = "") {
+  statusEl.textContent = text;
+  statusEl.className = `status ${kind}`.trim();
+}
+
+// Builds a labelled text input. Values are set with .value, so they are never parsed as HTML.
 function field(label, id, value = "") {
-  return `<label style="display:block;margin-top:6px;">${label}<br>
-    <input id="${id}" value="${value.replace(/"/g, "&quot;")}" style="width:100%;"></label>`;
+  const wrap = document.createElement("label");
+  wrap.className = "field";
+
+  const span = document.createElement("span");
+  span.textContent = label;
+
+  const input = document.createElement("input");
+  input.type = "text";
+  input.id = id;
+  input.value = value ?? "";
+
+  wrap.append(span, input);
+  return wrap;
+}
+
+// Builds a row of toggle chips. Exactly one chip is pressed at a time.
+function chipGroup(label, key, options) {
+  const wrap = document.createElement("div");
+  wrap.className = "field";
+
+  const span = document.createElement("span");
+  span.textContent = label;
+
+  const row = document.createElement("div");
+  row.className = "chips";
+  row.setAttribute("role", "group");
+  row.setAttribute("aria-label", label);
+
+  for (const opt of options) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.textContent = opt;
+    btn.setAttribute("aria-pressed", String(choice[key] === opt));
+    btn.addEventListener("click", () => {
+      choice[key] = opt;
+      row.querySelectorAll(".chip").forEach((c) =>
+        c.setAttribute("aria-pressed", String(c.textContent === opt))
+      );
+    });
+    row.append(btn);
+  }
+
+  wrap.append(span, row);
+  return wrap;
 }
 
 // The token is stored in extension storage, so the background script can send it with each request.
@@ -16,45 +72,57 @@ tokenInput.addEventListener("change", () => {
 async function init() {
   const { apiToken } = await chrome.storage.local.get("apiToken");
   if (apiToken) tokenInput.value = apiToken;
-  else document.querySelector("details").open = true;
+  else $("tokenCard").open = true;
 
-  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
-  const job = await chrome.tabs.sendMessage(tab.id, { type: "EXTRACT_JOB" });
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
+    const job = await chrome.tabs.sendMessage(tab.id, { type: "EXTRACT_JOB" });
 
-  form.innerHTML =
-    field("Company", "company", job.company) +
-    field("Position", "title", job.title) +
-    field("Date", "date", job.date) +
-    field("Location", "location", job.location) +
-    field("Link", "url", job.url) +
-    `<label style="display:block;margin-top:6px;">Status<br>
-      <select id="statusSel" style="width:100%;">
-        <option>In progress</option><option>Rejected</option>
-      </select></label>` +
-    field("Experience expected", "experience", "") +
-    `<label style="display:block;margin-top:6px;">Job type<br>
-      <select id="jobType" style="width:100%;">
-        <option>Hybrid</option><option>Remote</option><option>On-site</option>
-      </select></label>`;
-
-  logBtn.disabled = false;
+    form.replaceChildren(
+      field("Company", "company", job.company),
+      field("Position", "title", job.title),
+      field("Date", "date", job.date),
+      field("Location", "location", job.location),
+      field("Link", "url", job.url),
+      chipGroup("Status", "status", STATUSES),
+      field("Experience expected", "experience"),
+      chipGroup("Job type", "jobType", JOB_TYPES)
+    );
+    logBtn.disabled = false;
+    setStatus("");
+  } catch (err) {
+    // Happens on pages where scripts can't run (for example chrome:// pages) or when the content script fails.
+    form.replaceChildren();
+    const msg = document.createElement("p");
+    msg.className = "muted";
+    msg.textContent = "Can't read this page. Open a job posting and try again.";
+    form.append(msg);
+    setStatus("");
+  }
 }
 
 logBtn.addEventListener("click", async () => {
   const job = {
-    company: document.getElementById("company").value,
-    title: document.getElementById("title").value,
-    date: document.getElementById("date").value,
-    location: document.getElementById("location").value,
-    url: document.getElementById("url").value,
-    status: document.getElementById("statusSel").value,
-    experience: document.getElementById("experience").value,
-    jobType: document.getElementById("jobType").value
+    company: $("company").value,
+    title: $("title").value,
+    date: $("date").value,
+    location: $("location").value,
+    url: $("url").value,
+    status: choice.status,
+    experience: $("experience").value,
+    jobType: choice.jobType
   };
-  status.textContent = "Saving...";
+
+  logBtn.disabled = true;
+  setStatus("Saving…");
   const res = await chrome.runtime.sendMessage({ type: "LOG_JOB", job });
-  status.textContent = res.ok ? "Logged!" : `Error: ${res.error}`;
+  if (res.ok) {
+    setStatus("Logged!", "ok");
+  } else {
+    setStatus(`Error: ${res.error}`, "err");
+    logBtn.disabled = false;
+  }
 });
 
 init();
