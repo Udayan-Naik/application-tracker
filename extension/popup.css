@@ -137,6 +137,20 @@ input:focus {
 .primary:hover:not(:disabled) { filter: brightness(1.05); }
 .primary:disabled { opacity: 0.5; cursor: default; }
 
+.secondary {
+  width: 100%;
+  margin-bottom: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+.secondary:hover:not(:disabled) { border-color: var(--accent); }
+.secondary:disabled { opacity: 0.5; cursor: default; }
+
 .status { min-height: 1.2em; margin: 0 0 6px; font-size: 12px; text-align: center; }
 .status.ok { color: var(--ok); }
 .status.err { color: var(--err); }
