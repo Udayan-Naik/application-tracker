@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: job-tracker
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobtracker}
+    username: ${DB_USERNAME:jobtracker}
+    password: ${DB_PASSWORD:jobtracker}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  profiles:
+    active: local
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+jobtracker:
+  ingestion:
+    cron: "0 0 */6 * * *"   # every 6 hours
+  sources:
+    adzuna:
+      app-id: ${ADZUNA_APP_ID:}
+      app-key: ${ADZUNA_APP_KEY:}
+  cors:
+    allowed-origins: ${EXTENSION_ORIGIN:chrome-extension://REPLACE_ME}
+  import:
+    # Set IMPORT_APPLICATIONS_CSV=true for one run, then set it back to false.
+    applications-csv: ${IMPORT_APPLICATIONS_CSV:false}
