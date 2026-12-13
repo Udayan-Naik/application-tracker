@@ -2,8 +2,13 @@
 <html>
 <body style="width:320px; font-family:sans-serif; padding:10px;">
   <h3>Job Tracker</h3>
+  <details>
+    <summary>API token</summary>
+    <input id="token" type="password" placeholder="Paste your API token" style="width:100%;">
+    <small>Saved in this browser only.</small>
+  </details>
   <div id="form">Loading...</div>
-  <button id="log" disabled>Log to Sheet</button>
+  <button id="log" disabled>Log application</button>
   <p id="status"></p>
   <script src="popup.js"></script>
 </body>

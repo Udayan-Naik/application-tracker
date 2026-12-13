@@ -1,13 +1,23 @@
 const form = document.getElementById("form");
 const logBtn = document.getElementById("log");
 const status = document.getElementById("status");
+const tokenInput = document.getElementById("token");
 
 function field(label, id, value = "") {
   return `<label style="display:block;margin-top:6px;">${label}<br>
     <input id="${id}" value="${value.replace(/"/g, "&quot;")}" style="width:100%;"></label>`;
 }
 
+// The token is stored in extension storage, so the background script can send it with each request.
+tokenInput.addEventListener("change", () => {
+  chrome.storage.local.set({ apiToken: tokenInput.value.trim() });
+});
+
 async function init() {
+  const { apiToken } = await chrome.storage.local.get("apiToken");
+  if (apiToken) tokenInput.value = apiToken;
+  else document.querySelector("details").open = true;
+
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   await chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ["content.js"] });
   const job = await chrome.tabs.sendMessage(tab.id, { type: "EXTRACT_JOB" });
