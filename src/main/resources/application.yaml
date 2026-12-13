@@ -27,6 +27,7 @@ jobtracker:
     adzuna:
       app-id: ${ADZUNA_APP_ID:}
       app-key: ${ADZUNA_APP_KEY:}
+  api-token: ${API_TOKEN:514bd87bcf1d2354432879145cc1d29cb46c8f1c76ae420f39e9463a054f7a43}
   cors:
     allowed-origins: ${EXTENSION_ORIGIN:chrome-extension://REPLACE_ME}
   import:

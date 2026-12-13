@@ -320,9 +320,24 @@
       renderTable();
     }
 
+    function getToken() {
+      let token = localStorage.getItem("apiToken");
+      if (!token) {
+        token = prompt("Enter your API token");
+        if (token) localStorage.setItem("apiToken", token.trim());
+      }
+      return token;
+    }
+
     async function load() {
       try {
-        const res = await fetch("/applications");
+        const token = getToken();
+        if (!token) throw new Error("no API token entered. Reload the page to enter it.");
+        const res = await fetch("/applications", { headers: { Authorization: `Bearer ${token}` } });
+        if (res.status === 401) {
+          localStorage.removeItem("apiToken");
+          throw new Error("token rejected. Reload the page to enter it again.");
+        }
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         jobs = await res.json();
         render();
