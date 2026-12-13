@@ -13,6 +13,12 @@ spring:
     enabled: true
   profiles:
     active: local
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: ${OLLAMA_MODEL:qwen2.5:1.5b}
 
 management:
   endpoints:

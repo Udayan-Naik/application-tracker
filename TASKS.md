@@ -36,6 +36,22 @@ Nothing right now.
 - [ ] Remember the last-used status and job type
 - [ ] Warn when the backend is unreachable, instead of a generic error
 
+### AI-assisted parsing (fallback when auto-fill fails)
+
+Decisions: an "AI fill" button is always visible in the popup. The extension sends cleaned page text to the backend, and the backend calls Ollama (local) for extraction. Only `company`, `title`, `location`, `date`, `experience`, `jobType`, and `url` are requested. The model's output is validated before use, and the user reviews the filled fields before clicking Log. Page text is treated as untrusted. The AI provider sits behind an interface so a hosted provider can be added later.
+
+- [ ] Extension: "AI fill" button, always visible, that sends cleaned page text (scripts, styles, and navigation removed, capped around 8,000 characters) to the backend
+- [ ] Backend: endpoint that accepts page text and URL, behind the existing token auth
+- [ ] Backend: Ollama client with a model name and base URL in `application.yaml`
+- [ ] Backend: prompt that puts page text in a separated block and asks for strict JSON only
+- [ ] Backend: validate the response (known fields only, correct types, date format) and return nulls for anything missing or doubtful
+- [ ] Backend: cache results by URL so repeated parses don't call the model again
+- [ ] Extension: fill only the fields that came back, and leave the user's edits alone
+- [ ] Handle Ollama being offline or slow, with a clear error and a timeout
+- [ ] Evaluate on a sample of real job pages before relying on it
+- [ ] Later: per-site CSS selectors, suggested by the AI once and saved in the backend (`feature/selector-cache`)
+- [ ] Later: hosted AI provider implementation
+
 ### Email tracking (automatic rejections)
 
 Decisions: daily run at 22:00. Clear rejections (high confidence, one matching job) update the status automatically. Everything else goes to a review list. AI provider is Ollama (local), with hosted APIs possible later behind the same interface. Gmail account is a dedicated personal account used only for applications.

@@ -32,9 +32,26 @@ function extractJobDetails() {
   return details;
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-  if (msg.type === "EXTRACT_JOB") {
-    sendResponse(extractJobDetails());
-  }
-  return true;
-});
+// Visible text of the job posting, for the AI fill button. Scripts, styles and page chrome are removed.
+const PAGE_TEXT_LIMIT = 20000; // the backend cuts it to 8,000 before the model sees it
+
+function extractPageText() {
+  const root = document.querySelector("main, article, [role='main']") || document.body;
+  const clone = root.cloneNode(true);
+  clone.querySelectorAll("script, style, noscript, svg, iframe, nav, footer, form, button").forEach(el => el.remove());
+  const text = clone.textContent.replace(/\s+/g, " ").trim();
+  return text.slice(0, PAGE_TEXT_LIMIT);
+}
+
+// Guard so re-injecting this script on the same page doesn't register the listener twice.
+if (!globalThis.__jobTrackerListening) {
+  globalThis.__jobTrackerListening = true;
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg.type === "EXTRACT_JOB") {
+      sendResponse(extractJobDetails());
+    } else if (msg.type === "EXTRACT_TEXT") {
+      sendResponse({ url: location.href, text: extractPageText() });
+    }
+    return true;
+  });
+}
