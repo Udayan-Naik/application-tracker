@@ -2,6 +2,8 @@ package com.udayan.job_tracker.web;
 
 import com.udayan.job_tracker.domain.ApplicationStatus;
 import com.udayan.job_tracker.domain.Job;
+import com.udayan.job_tracker.parsing.JobPageParser;
+import com.udayan.job_tracker.parsing.ParsedJob;
 import com.udayan.job_tracker.tracking.ApplicationQueryService;
 import com.udayan.job_tracker.tracking.ApplicationQueryService.JobView;
 import com.udayan.job_tracker.tracking.ApplicationService;
@@ -21,10 +23,14 @@ public class ApplicationController {
 
     private final ApplicationService service;
     private final ApplicationQueryService queries;
+    private final JobPageParser pageParser;
 
-    public ApplicationController(ApplicationService service, ApplicationQueryService queries) {
+    public ApplicationController(ApplicationService service,
+                                 ApplicationQueryService queries,
+                                 JobPageParser pageParser) {
         this.service = service;
         this.queries = queries;
+        this.pageParser = pageParser;
     }
 
     /** All logged applications, newest first. */
@@ -39,6 +45,15 @@ public class ApplicationController {
         return queries.findByUrl(url)
                 .map(ResponseEntity::ok)
                 .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /**
+     * Extracts job fields from page text the extension couldn't parse itself.
+     * Nothing is saved here; the user reviews the fields and logs them separately.
+     */
+    @PostMapping("/parse")
+    public ParsedJob parse(@Valid @RequestBody ParseRequest req) {
+        return pageParser.parse(req.url(), req.text());
     }
 
     @PostMapping
