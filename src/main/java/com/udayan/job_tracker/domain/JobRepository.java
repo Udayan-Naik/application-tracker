@@ -11,6 +11,11 @@ public interface JobRepository extends JpaRepository<Job, UUID> {
 
     boolean existsByDedupKey(String dedupKey);
 
+    boolean existsByDedupKeyAndIdNot(String dedupKey, UUID id);
+
+    @Query("select count(j) from Job j join j.sources s where s.sourceJobId = :sourceJobId and j.id <> :id")
+    long countOtherJobsWithSource(@Param("sourceJobId") String sourceJobId, @Param("id") UUID id);
+
     @Query("select j from Job j join j.sources s where s.sourceUrl = :url")
     Optional<Job> findByUrl(@Param("url") String url);
 }
