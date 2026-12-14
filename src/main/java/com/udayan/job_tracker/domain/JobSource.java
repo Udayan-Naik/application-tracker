@@ -5,7 +5,6 @@ import jakarta.persistence.*;
 import java.time.Instant;
 import java.util.UUID;
 
-/** Where a job came from. Manual entries from the extension use source MANUAL. */
 @Entity
 @Table(name = "job_sources",
         uniqueConstraints = @UniqueConstraint(name = "uq_job_sources_source", columnNames = {"source_name", "source_job_id"}))
@@ -43,4 +42,10 @@ public class JobSource {
 
     public String getSourceName() { return sourceName; }
     public String getSourceUrl() { return sourceUrl; }
+
+    public void changeUrl(String url, String sourceJobId, Instant now) {
+        this.sourceUrl = url;
+        this.sourceJobId = sourceJobId;
+        this.lastSeenAt = now;
+    }
 }
