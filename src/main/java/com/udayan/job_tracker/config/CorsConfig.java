@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.CorsRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
-/** Only the Chrome extension's origin may call these endpoints from the browser. */
 @Configuration
 public class CorsConfig implements WebMvcConfigurer {
 
@@ -19,7 +18,7 @@ public class CorsConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/applications/**")
                 .allowedOrigins(allowedOrigins)
-                .allowedMethods("POST", "PATCH", "GET")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE")
                 .allowedHeaders("Content-Type", "Authorization");
     }
 }
