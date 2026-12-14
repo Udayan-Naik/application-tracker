@@ -50,6 +50,44 @@ public class ApplicationService {
         return jobs.save(job);
     }
 
+    /**
+     * Edits a job's details. If company, title or location changes, the dedup key is
+     * recomputed and checked against other jobs. A changed link updates the manual source.
+     */
+    @Transactional
+    public Job updateDetails(UUID id, UpdateApplication cmd) {
+        Job job = jobs.findById(id).orElseThrow(() -> new JobNotFoundException(id));
+        Instant now = Instant.now();
+
+        String dedupKey = dedupKey(cmd.company(), cmd.title(), cmd.location());
+        if (jobs.existsByDedupKeyAndIdNot(dedupKey, id)) {
+            throw new DuplicateApplicationException(cmd.company() + " - " + cmd.title());
+        }
+        job.updateDetails(cmd.title(), cmd.company(), cmd.location(), dedupKey,
+                cmd.experience(), cmd.jobType());
+
+        if (cmd.url() != null && !cmd.url().isBlank()) {
+            String sourceJobId = sha256(cmd.url());
+            if (jobs.countOtherJobsWithSource(sourceJobId, id) > 0) {
+                throw new DuplicateApplicationException(cmd.url());
+            }
+            job.getSources().stream()
+                    .filter(s -> MANUAL_SOURCE.equals(s.getSourceName()))
+                    .findFirst()
+                    .ifPresentOrElse(
+                            s -> s.changeUrl(cmd.url(), sourceJobId, now),
+                            () -> job.addSource(new JobSource(job, MANUAL_SOURCE, sourceJobId, cmd.url(), now)));
+        }
+
+        return jobs.save(job);
+    }
+
+    @Transactional
+    public void delete(UUID id) {
+        Job job = jobs.findById(id).orElseThrow(() -> new JobNotFoundException(id));
+        jobs.delete(job);
+    }
+
     /** Duplicates are matched on normalized company, title, and location. */
     static String dedupKey(String company, String title, String location) {
         String raw = Job.normalize(company) + "|" + Job.normalize(title) + "|"
