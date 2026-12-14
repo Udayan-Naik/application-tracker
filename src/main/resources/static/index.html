@@ -87,6 +87,7 @@
       border-radius: 8px;
       font-size: 14px;
       background: var(--card);
+      color: var(--text);
     }
     .toolbar input { flex: 1; min-width: 220px; }
 
@@ -133,6 +134,73 @@
     .history { margin: 4px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
     .history li { margin-top: 2px; }
     .details-row td { background: var(--detail-bg); }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 12px;
+    }
+    .actions label { font-size: 13px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+    .actions select {
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+    }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.danger { color: var(--rejected); }
+    .btn:disabled { opacity: 0.5; cursor: default; }
+    .action-error { color: var(--rejected); font-size: 13px; margin-top: 8px; min-height: 0; }
+
+    dialog {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      width: min(560px, 92vw);
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.4); }
+    dialog h2 { font-size: 18px; margin: 0 0 14px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid input, .form-grid select {
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+    }
+    .dialog-error { color: var(--rejected); font-size: 13px; min-height: 18px; margin-top: 10px; }
+    .dialog-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    @media (max-width: 600px) {
+      .form-grid { grid-template-columns: 1fr; }
+    }
 
     .empty, .error {
       padding: 24px;
@@ -187,6 +255,42 @@
     </section>
   </main>
 
+  <dialog id="edit-dialog">
+    <form id="edit-form" novalidate>
+      <h2>Edit application</h2>
+      <div class="form-grid">
+        <label>Company
+          <input name="company" required maxlength="300">
+        </label>
+        <label>Position
+          <input name="title" required maxlength="500">
+        </label>
+        <label>Location
+          <input name="location" maxlength="300">
+        </label>
+        <label>Experience
+          <input name="experience" maxlength="100">
+        </label>
+        <label>Job type
+          <select name="jobType">
+            <option value="">Not set</option>
+            <option value="Hybrid">Hybrid</option>
+            <option value="Remote">Remote</option>
+            <option value="On-site">On-site</option>
+          </select>
+        </label>
+        <label class="full">Link
+          <input name="url" type="url" maxlength="2000">
+        </label>
+      </div>
+      <div id="dialog-error" class="dialog-error"></div>
+      <div class="dialog-buttons">
+        <button type="button" class="btn" id="edit-cancel">Cancel</button>
+        <button type="submit" class="btn primary" id="edit-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
   <script>
     // Apply the saved or system theme before the page paints, to avoid a flash.
     (function () {
@@ -209,6 +313,7 @@
     let sortKey = "firstSeenAt";
     let sortAsc = false;
     const expanded = new Set();
+    let editingId = null;
 
     const $ = id => document.getElementById(id);
 
@@ -229,6 +334,12 @@
 
     function statusBadge(status) {
       return `<span class="badge ${BADGE_CLASS[status] || ""}">${esc(LABELS[status] || status)}</span>`;
+    }
+
+    function statusOptions(current) {
+      return Object.keys(LABELS).map(key =>
+        `<option value="${key}"${key === current ? " selected" : ""}>${esc(LABELS[key])}</option>`
+      ).join("");
     }
 
     function renderCards() {
@@ -269,12 +380,14 @@
 
       if (jobs.length === 0) {
         status.textContent = "No applications yet.";
+        status.className = "empty";
         status.hidden = false;
         $("jobs").hidden = true;
         return;
       }
       if (list.length === 0) {
         status.textContent = "No applications match the current filters.";
+        status.className = "empty";
         status.hidden = false;
         $("jobs").hidden = true;
         return;
@@ -309,6 +422,14 @@
               <strong>Source:</strong> ${esc(j.source || "")}
               ${j.url ? ` · <a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.url)}</a>` : ""}
               <ul class="history">${history || "<li>No history</li>"}</ul>
+              <div class="actions">
+                <label>Status
+                  <select data-status-for="${esc(j.id)}">${statusOptions(j.status)}</select>
+                </label>
+                <button class="btn" type="button" data-edit="${esc(j.id)}">Edit details</button>
+                <button class="btn danger" type="button" data-delete="${esc(j.id)}">Delete</button>
+              </div>
+              <div class="action-error" data-error-for="${esc(j.id)}"></div>
             </td>
           </tr>`;
         return main + details;
@@ -329,23 +450,124 @@
       return token;
     }
 
+    // One helper for every request. Throws an Error whose message the UI can show.
+    async function api(method, path, body) {
+      const token = getToken();
+      if (!token) throw new Error("no API token entered. Reload the page to enter it.");
+      const headers = { Authorization: `Bearer ${token}` };
+      if (body !== undefined) headers["Content-Type"] = "application/json";
+
+      const res = await fetch(path, {
+        method,
+        headers,
+        body: body !== undefined ? JSON.stringify(body) : undefined
+      });
+      if (res.status === 401) {
+        localStorage.removeItem("apiToken");
+        throw new Error("token rejected. Reload the page to enter it again.");
+      }
+      if (res.status === 204) return null;
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+      return data;
+    }
+
+    async function refresh() {
+      jobs = await api("GET", "/applications");
+      render();
+    }
+
     async function load() {
       try {
-        const token = getToken();
-        if (!token) throw new Error("no API token entered. Reload the page to enter it.");
-        const res = await fetch("/applications", { headers: { Authorization: `Bearer ${token}` } });
-        if (res.status === 401) {
-          localStorage.removeItem("apiToken");
-          throw new Error("token rejected. Reload the page to enter it again.");
-        }
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        jobs = await res.json();
-        render();
+        await refresh();
       } catch (err) {
         $("status-line").textContent = `Could not load applications: ${err.message}. Is the backend running?`;
         $("status-line").className = "error";
         $("status-line").hidden = false;
         $("jobs").hidden = true;
+      }
+    }
+
+    function showRowError(id, message) {
+      const el = document.querySelector(`[data-error-for="${CSS.escape(id)}"]`);
+      if (el) el.textContent = message;
+    }
+
+    async function changeStatus(id, status) {
+      showRowError(id, "");
+      try {
+        await api("PATCH", `/applications/${encodeURIComponent(id)}/status`, { status });
+        await refresh();
+      } catch (err) {
+        showRowError(id, `Could not change status: ${err.message}`);
+        await refresh().catch(() => {});
+      }
+    }
+
+    async function deleteJob(id) {
+      const job = jobs.find(j => j.id === id);
+      const name = job ? `${job.company} – ${job.title}` : "this application";
+      if (!confirm(`Delete ${name}? This also removes its status history. It can't be undone.`)) return;
+
+      showRowError(id, "");
+      try {
+        await api("DELETE", `/applications/${encodeURIComponent(id)}`);
+        expanded.delete(id);
+        await refresh();
+      } catch (err) {
+        showRowError(id, `Could not delete: ${err.message}`);
+      }
+    }
+
+    function openEdit(id) {
+      const job = jobs.find(j => j.id === id);
+      if (!job) return;
+      editingId = id;
+      const form = $("edit-form");
+      form.company.value = job.company || "";
+      form.title.value = job.title || "";
+      form.location.value = job.location || "";
+      form.experience.value = job.experience || "";
+      form.jobType.value = job.jobType || "";
+      form.url.value = job.url || "";
+      $("dialog-error").textContent = "";
+      $("edit-save").disabled = false;
+      $("edit-dialog").showModal();
+      form.company.focus();
+    }
+
+    function closeEdit() {
+      $("edit-dialog").close();
+      editingId = null;
+    }
+
+    async function saveEdit(event) {
+      event.preventDefault();
+      const form = $("edit-form");
+      const company = form.company.value.trim();
+      const title = form.title.value.trim();
+      if (!company || !title) {
+        $("dialog-error").textContent = "Company and position are required.";
+        return;
+      }
+
+      const body = {
+        company,
+        title,
+        location: form.location.value.trim() || null,
+        experience: form.experience.value.trim() || null,
+        jobType: form.jobType.value || null,
+        url: form.url.value.trim() || null
+      };
+
+      $("edit-save").disabled = true;
+      try {
+        await api("PUT", `/applications/${encodeURIComponent(editingId)}`, body);
+        closeEdit();
+        await refresh();
+      } catch (err) {
+        $("dialog-error").textContent = err.message;
+        $("edit-save").disabled = false;
       }
     }
 
@@ -374,14 +596,30 @@
       });
     });
 
+    // Row clicks expand or collapse the row. Clicks on controls inside the details are handled separately.
     $("rows").addEventListener("click", e => {
-      if (e.target.closest("a")) return;
+      const editBtn = e.target.closest("[data-edit]");
+      if (editBtn) return openEdit(editBtn.dataset.edit);
+
+      const deleteBtn = e.target.closest("[data-delete]");
+      if (deleteBtn) return deleteJob(deleteBtn.dataset.delete);
+
+      if (e.target.closest("a, select, button")) return;
       const row = e.target.closest("tr.job");
       if (!row) return;
       const id = row.dataset.id;
       expanded.has(id) ? expanded.delete(id) : expanded.add(id);
       renderTable();
     });
+
+    $("rows").addEventListener("change", e => {
+      const select = e.target.closest("[data-status-for]");
+      if (select) changeStatus(select.dataset.statusFor, select.value);
+    });
+
+    $("edit-form").addEventListener("submit", saveEdit);
+    $("edit-cancel").addEventListener("click", closeEdit);
+    $("edit-dialog").addEventListener("cancel", () => { editingId = null; });
 
     load();
   </script>
