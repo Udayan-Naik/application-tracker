@@ -91,6 +91,19 @@ public class Job {
         applicationStatus = to;
     }
 
+    public void updateDetails(String title, String company, String location, String dedupKey,
+                              String experience, String jobType) {
+        this.title = title;
+        this.titleNormalized = normalize(title);
+        this.company = company;
+        this.companyNormalized = normalize(company);
+        this.location = location;
+        this.locationNormalized = location == null ? null : normalize(location);
+        this.dedupKey = dedupKey;
+        this.experience = experience;
+        this.jobType = jobType;
+    }
+
     public void addSource(JobSource source) {
         sources.add(source);
     }

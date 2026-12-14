@@ -8,6 +8,7 @@ import com.udayan.job_tracker.tracking.ApplicationQueryService;
 import com.udayan.job_tracker.tracking.ApplicationQueryService.JobView;
 import com.udayan.job_tracker.tracking.ApplicationService;
 import com.udayan.job_tracker.tracking.NewApplication;
+import com.udayan.job_tracker.tracking.UpdateApplication;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
@@ -78,6 +79,25 @@ public class ApplicationController {
                                             @Valid @RequestBody StatusUpdate req) {
         Job job = service.changeStatus(id, ApplicationStatus.fromInput(req.status()));
         return new ApplicationResponse(job.getId(), job.getApplicationStatus().getSheetLabel());
+    }
+
+    @PutMapping("/{id}")
+    public ApplicationResponse updateDetails(@PathVariable UUID id,
+                                             @Valid @RequestBody ApplicationDetailsRequest req) {
+        Job job = service.updateDetails(id, new UpdateApplication(
+                req.company(),
+                req.title(),
+                req.url(),
+                req.location(),
+                req.experience(),
+                req.jobType()));
+        return new ApplicationResponse(job.getId(), job.getApplicationStatus().getSheetLabel());
+    }
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void delete(@PathVariable UUID id) {
+        service.delete(id);
     }
 
     public record ApplicationResponse(UUID id, String status) {
