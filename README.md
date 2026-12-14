@@ -55,9 +55,26 @@ Check that Ollama is running:
 curl http://localhost:11434/api/tags
 ```
 
-### 3. Run the backend
+### 3. Create your API token
+
+The extension and the backend share a secret token. Generate a random one, 32 bytes long (64 hex characters):
 
 ```bash
+openssl rand -hex 32
+```
+
+No `openssl`? Use Python instead:
+
+```bash
+python3 -c "import secrets; print(secrets.token_hex(32))"
+```
+
+Copy the output. You'll set it as `API_TOKEN` for the backend (step 4) and paste it into the extension (step 6). Keep it private.
+
+### 4. Run the backend
+
+```bash
+export API_TOKEN=<your token>
 ./mvnw spring-boot:run
 ```
 
@@ -69,23 +86,24 @@ Check it's up:
 curl http://localhost:8080/actuator/health
 ```
 
-### 4. Install the browser extension
+### 5. Install the browser extension
 
 1. Open `brave://extensions` (or `chrome://extensions`).
 2. Turn on **Developer mode**.
 3. Click **Load unpacked** and select the `extension/` folder.
 4. Note the extension ID shown on its card. You'll need it for the next step.
 
-### 5. Connect the extension to the backend
+### 6. Connect the extension to the backend
 
 The backend only accepts requests from the extension's origin. Set `EXTENSION_ORIGIN` to `chrome-extension://<your-extension-id>` before starting the backend:
 
 ```bash
+export API_TOKEN=<your token>
 export EXTENSION_ORIGIN=chrome-extension://abcdefghijklmnopabcdefghijklmnop
 ./mvnw spring-boot:run
 ```
 
-Then open the extension popup, expand **API token**, and paste your token. The token is stored in the browser only.
+Then open the extension popup, expand **API token**, and paste the same token you set as `API_TOKEN`. The token is stored in the browser only.
 
 ## Using the extension
 
@@ -110,6 +128,8 @@ Settings come from environment variables. Each one has a default in `src/main/re
 | `IMPORT_APPLICATIONS_CSV` | `false` | Set to `true` for one run to import a CSV, then set it back |
 
 Keep real tokens and API keys out of the repository. Put them in environment variables or a local `.env` file that is listed in `.gitignore`.
+
+You can also set `API_TOKEN` directly in `application.yaml`, under `jobtracker.api-token`, in place of the environment variable. This is fine for a private local setup, but don't commit the file with a real token in it. Environment variables are the safer choice if the repository is shared or public.
 
 ## API
 
