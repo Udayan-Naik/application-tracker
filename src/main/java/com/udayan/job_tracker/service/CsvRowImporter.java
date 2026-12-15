@@ -1,8 +1,9 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.service;
 
-import com.udayan.job_tracker.domain.Job;
-import com.udayan.job_tracker.domain.JobRepository;
-import com.udayan.job_tracker.domain.JobSource;
+import com.udayan.job_tracker.dto.ImportRow;
+import com.udayan.job_tracker.model.Job;
+import com.udayan.job_tracker.model.JobSource;
+import com.udayan.job_tracker.repository.JobRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

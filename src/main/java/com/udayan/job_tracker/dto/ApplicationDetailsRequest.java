@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.web;
+package com.udayan.job_tracker.dto;
 
 import jakarta.validation.constraints.NotBlank;
 

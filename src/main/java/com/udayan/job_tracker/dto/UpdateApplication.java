@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.dto;
 
 public record UpdateApplication(
         String company,

@@ -1,14 +1,17 @@
-package com.udayan.job_tracker.web;
+package com.udayan.job_tracker.controller;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
-import com.udayan.job_tracker.domain.Job;
-import com.udayan.job_tracker.parsing.JobPageParser;
-import com.udayan.job_tracker.parsing.ParsedJob;
-import com.udayan.job_tracker.tracking.ApplicationQueryService;
-import com.udayan.job_tracker.tracking.ApplicationQueryService.JobView;
-import com.udayan.job_tracker.tracking.ApplicationService;
-import com.udayan.job_tracker.tracking.NewApplication;
-import com.udayan.job_tracker.tracking.UpdateApplication;
+import com.udayan.job_tracker.dto.ApplicationDetailsRequest;
+import com.udayan.job_tracker.dto.ApplicationRequest;
+import com.udayan.job_tracker.dto.NewApplication;
+import com.udayan.job_tracker.dto.ParseRequest;
+import com.udayan.job_tracker.dto.ParsedJob;
+import com.udayan.job_tracker.dto.UpdateApplication;
+import com.udayan.job_tracker.model.ApplicationStatus;
+import com.udayan.job_tracker.model.Job;
+import com.udayan.job_tracker.service.ApplicationQueryService;
+import com.udayan.job_tracker.service.ApplicationQueryService.JobView;
+import com.udayan.job_tracker.service.ApplicationService;
+import com.udayan.job_tracker.service.parsing.JobPageParser;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;

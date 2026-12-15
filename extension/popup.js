@@ -7,7 +7,8 @@ const tokenInput = $("token");
 
 const STATUSES = ["Saved", "In progress", "Interviewing", "Rejected", "Offer"];
 const JOB_TYPES = ["Hybrid", "Remote", "On-site"];
-const TEXT_FIELDS = ["company", "title", "location", "date", "experience"];
+const TEXT_FIELDS = ["company", "title", "location", "experience"];
+// The date is never taken from the AI. It is always today's date from content.js.
 
 // Current choices for the two chip groups.
 const choice = { status: "In progress", jobType: "Hybrid" };

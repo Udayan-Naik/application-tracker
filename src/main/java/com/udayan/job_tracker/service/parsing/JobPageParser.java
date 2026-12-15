@@ -1,4 +1,7 @@
-package com.udayan.job_tracker.parsing;
+package com.udayan.job_tracker.service.parsing;
+
+import com.udayan.job_tracker.dto.ParsedJob;
+import com.udayan.job_tracker.exception.ParsingUnavailableException;
 
 /** Extracts job fields from the text of a job posting page. */
 public interface JobPageParser {

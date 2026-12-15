@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.domain;
+package com.udayan.job_tracker.model;
 
 import jakarta.persistence.*;
 
