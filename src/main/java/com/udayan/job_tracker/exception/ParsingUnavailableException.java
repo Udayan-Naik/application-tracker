@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.parsing;
+package com.udayan.job_tracker.exception;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ResponseStatus;

@@ -1,6 +1,6 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.dto;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
+import com.udayan.job_tracker.model.ApplicationStatus;
 
 import java.time.LocalDate;
 

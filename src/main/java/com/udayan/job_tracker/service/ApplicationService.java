@@ -1,9 +1,13 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.service;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
-import com.udayan.job_tracker.domain.Job;
-import com.udayan.job_tracker.domain.JobRepository;
-import com.udayan.job_tracker.domain.JobSource;
+import com.udayan.job_tracker.dto.NewApplication;
+import com.udayan.job_tracker.dto.UpdateApplication;
+import com.udayan.job_tracker.exception.DuplicateApplicationException;
+import com.udayan.job_tracker.exception.JobNotFoundException;
+import com.udayan.job_tracker.model.ApplicationStatus;
+import com.udayan.job_tracker.model.Job;
+import com.udayan.job_tracker.model.JobSource;
+import com.udayan.job_tracker.repository.JobRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

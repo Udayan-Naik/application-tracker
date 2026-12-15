@@ -1,6 +1,7 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.service;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
+import com.udayan.job_tracker.dto.ImportRow;
+import com.udayan.job_tracker.model.ApplicationStatus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;

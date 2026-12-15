@@ -1,4 +1,6 @@
-package com.udayan.job_tracker.domain;
+package com.udayan.job_tracker.repository;
+
+import com.udayan.job_tracker.model.Job;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

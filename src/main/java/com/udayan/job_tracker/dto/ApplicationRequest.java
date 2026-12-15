@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.web;
+package com.udayan.job_tracker.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;

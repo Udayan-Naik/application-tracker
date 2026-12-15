@@ -1,11 +1,11 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.dto;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
+import com.udayan.job_tracker.model.ApplicationStatus;
 
 import java.time.LocalDate;
 
 /** One cleaned row from the spreadsheet, ready to save. */
-record ImportRow(
+public record ImportRow(
         String company,
         String title,
         String url,

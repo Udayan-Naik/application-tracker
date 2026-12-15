@@ -1,7 +1,7 @@
-package com.udayan.job_tracker.web;
+package com.udayan.job_tracker.controller;
 
-import com.udayan.job_tracker.tracking.DuplicateApplicationException;
-import com.udayan.job_tracker.tracking.JobNotFoundException;
+import com.udayan.job_tracker.exception.DuplicateApplicationException;
+import com.udayan.job_tracker.exception.JobNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

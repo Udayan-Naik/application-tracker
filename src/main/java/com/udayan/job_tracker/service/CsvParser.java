@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.service;
 
 import java.util.ArrayList;
 import java.util.List;

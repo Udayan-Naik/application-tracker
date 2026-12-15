@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.exception;
 
 import java.util.UUID;
 

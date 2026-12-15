@@ -1,8 +1,8 @@
-package com.udayan.job_tracker.tracking;
+package com.udayan.job_tracker.service;
 
-import com.udayan.job_tracker.domain.ApplicationStatus;
-import com.udayan.job_tracker.domain.Job;
-import com.udayan.job_tracker.domain.JobRepository;
+import com.udayan.job_tracker.model.ApplicationStatus;
+import com.udayan.job_tracker.model.Job;
+import com.udayan.job_tracker.repository.JobRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

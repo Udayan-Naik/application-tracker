@@ -153,4 +153,4 @@ input:focus {
 
 .status { min-height: 1.2em; margin: 0 0 6px; font-size: 12px; text-align: center; }
 .status.ok { color: var(--ok); }
-.status.err { color: var(--err); }
+.status.err { color: var(--err); font-weight: 600; }
