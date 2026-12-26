@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.time.Instant;
 import java.time.LocalDate;
@@ -57,6 +59,7 @@ public class Listing {
     private int score = 0;
 
     /** Matched and missing skills, stored as JSON text so the UI can explain the score. */
+    @JdbcTypeCode(SqlTypes.JSON)
     @Column(name = "score_details", columnDefinition = "jsonb")
     private String scoreDetails;
 

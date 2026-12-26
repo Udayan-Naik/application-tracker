@@ -14,18 +14,25 @@ public interface RawListingRepository extends JpaRepository<RawListing, UUID> {
 
     boolean existsBySourceNameAndSourceJobId(FeedSource sourceName, String sourceJobId);
 
-    /**
-     * Takes the next batch of NEW rows for processing. SKIP LOCKED means two workers never
-     * pick the same row. Must run inside a transaction, because the locks are held until commit.
-     */
+    /** IDs of the next NEW rows, oldest first. Only IDs are read here; each row is locked separately. */
     @Query(value = """
-            SELECT * FROM raw_listings
+            SELECT id FROM raw_listings
             WHERE status = 'NEW'
             ORDER BY fetched_at
             LIMIT :batchSize
+            """, nativeQuery = true)
+    List<UUID> findPendingIds(@Param("batchSize") int batchSize);
+
+    /**
+     * Locks one NEW row for the duration of the caller's transaction. SKIP LOCKED means a row
+     * another worker already holds is skipped, so two workers never process the same row.
+     */
+    @Query(value = """
+            SELECT * FROM raw_listings
+            WHERE id = :id AND status = 'NEW'
             FOR UPDATE SKIP LOCKED
             """, nativeQuery = true)
-    List<RawListing> lockNextBatch(@Param("batchSize") int batchSize);
+    List<RawListing> lockNewById(@Param("id") UUID id);
 
     long countByStatus(RawStatus status);
 }
