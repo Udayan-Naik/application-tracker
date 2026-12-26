@@ -10,3 +10,4 @@ backup-*.sql
 *.log
 .DS_Store
 handoff-docs/
+src/main/resources/static/app/

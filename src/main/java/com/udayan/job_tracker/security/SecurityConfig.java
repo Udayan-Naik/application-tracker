@@ -25,7 +25,7 @@ public class SecurityConfig {
                 // Lets the browser's CORS preflight through; the origin rules live in CorsConfig.
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/index.html", "/actuator/health", "/error").permitAll()
+                        .requestMatchers("/", "/index.html", "/app", "/app/**", "/actuator/health", "/error").permitAll()
                         .requestMatchers("/applications/**", "/profile", "/search-preferences").authenticated()
                         .anyRequest().denyAll())
                 .addFilterBefore(new ApiTokenFilter(apiToken), UsernamePasswordAuthenticationFilter.class)
