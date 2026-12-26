@@ -1,6 +1,9 @@
 package com.udayan.job_tracker.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -8,6 +11,8 @@ import java.util.UUID;
 @Entity
 @Table(name = "job_sources",
         uniqueConstraints = @UniqueConstraint(name = "uq_job_sources_source", columnNames = {"source_name", "source_job_id"}))
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class JobSource {
 
     @Id
@@ -29,9 +34,6 @@ public class JobSource {
     @Column(name = "last_seen_at", nullable = false)
     private Instant lastSeenAt;
 
-    protected JobSource() {
-    }
-
     public JobSource(Job job, String sourceName, String sourceJobId, String sourceUrl, Instant now) {
         this.job = job;
         this.sourceName = sourceName;
@@ -39,9 +41,6 @@ public class JobSource {
         this.sourceUrl = sourceUrl;
         this.lastSeenAt = now;
     }
-
-    public String getSourceName() { return sourceName; }
-    public String getSourceUrl() { return sourceUrl; }
 
     public void changeUrl(String url, String sourceJobId, Instant now) {
         this.sourceUrl = url;
