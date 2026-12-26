@@ -26,7 +26,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/", "/index.html", "/app", "/app/**", "/actuator/health", "/error").permitAll()
-                        .requestMatchers("/applications/**", "/profile", "/search-preferences").authenticated()
+                        .requestMatchers("/applications/**", "/profile", "/search-preferences", "/feed/**").authenticated()
                         .anyRequest().denyAll())
                 .addFilterBefore(new ApiTokenFilter(apiToken), UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(e -> e.authenticationEntryPoint((request, response, ex) -> {
