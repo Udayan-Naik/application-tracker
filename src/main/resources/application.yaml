@@ -30,6 +30,11 @@ jobtracker:
   ingestion:
     cron: "0 0 */6 * * *"   # every 6 hours
   sources:
+    freehire:
+      base-url: ${FREEHIRE_BASE_URL:https://freehire.me}
+      api-key: ${FREEHIRE_API_KEY:}
+      page-size: 10
+      max-pages: 3
     adzuna:
       app-id: ${ADZUNA_APP_ID:}
       app-key: ${ADZUNA_APP_KEY:}
