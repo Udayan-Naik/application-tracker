@@ -1,4 +1,4 @@
-package com.udayan.job_tracker.web;
+package com.udayan.job_tracker.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,7 +17,7 @@ public class AppRouteController {
     // The old root page has been retired; the root now opens the React app.
     @GetMapping("/")
     public String root() {
-        return "redirect:/app/applications";
+        return "redirect:/app/today";
     }
 
     @GetMapping({"/app", "/app/", "/app/{page:[^.]*}", "/app/{section:[^.]*}/{page:[^.]*}"})
