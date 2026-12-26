@@ -3,6 +3,7 @@ import { BrowserRouter, NavLink, Navigate, Route, Routes } from "react-router-do
 import { clearToken, getStoredToken, saveToken } from "./api";
 import { ApplicationsPage } from "./applications/ApplicationsPage";
 import { SettingsPage } from "./settings/SettingsPage";
+import { TodayPage } from "./today/TodayPage";
 import { applyTheme, isDark } from "./theme";
 
 // One-time token entry. Kept in localStorage, shared with the old page.
@@ -64,6 +65,7 @@ function Shell({ children, showNav }: { children: ReactNode; showNav: boolean })
           <h1 className="text-2xl font-semibold">Job Tracker</h1>
           {showNav && (
             <nav className="flex gap-4">
+              <NavLink to="/today" className={navClass}>Today</NavLink>
               <NavLink to="/applications" className={navClass}>Applications</NavLink>
               <NavLink to="/settings" className={navClass}>Settings</NavLink>
             </nav>
@@ -89,7 +91,8 @@ export default function App() {
       {hasToken ? (
         <Shell showNav>
           <Routes>
-            <Route path="/" element={<Navigate to="/applications" replace />} />
+            <Route path="/" element={<Navigate to="/today" replace />} />
+            <Route path="/today" element={<TodayPage onAuthLost={onAuthLost} />} />
             <Route path="/applications" element={<ApplicationsPage onAuthLost={onAuthLost} />} />
             <Route path="/settings" element={<SettingsPage onAuthLost={onAuthLost} />} />
             <Route path="*" element={<Navigate to="/applications" replace />} />
