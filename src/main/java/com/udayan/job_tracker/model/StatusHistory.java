@@ -1,12 +1,17 @@
 package com.udayan.job_tracker.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.UUID;
 
 @Entity
 @Table(name = "status_history")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class StatusHistory {
 
     @Id
@@ -27,16 +32,10 @@ public class StatusHistory {
     @Column(name = "changed_at", nullable = false)
     private Instant changedAt;
 
-    protected StatusHistory() {
-    }
-
     StatusHistory(Job job, ApplicationStatus fromStatus, ApplicationStatus toStatus, Instant changedAt) {
         this.job = job;
         this.fromStatus = fromStatus;
         this.toStatus = toStatus;
         this.changedAt = changedAt;
     }
-
-    public ApplicationStatus getToStatus() { return toStatus; }
-    public Instant getChangedAt() { return changedAt; }
 }

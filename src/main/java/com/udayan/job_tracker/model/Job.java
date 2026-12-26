@@ -1,6 +1,9 @@
 package com.udayan.job_tracker.model;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.Instant;
 import java.util.ArrayList;
@@ -10,6 +13,8 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "jobs")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Job {
 
     @Id
@@ -62,9 +67,6 @@ public class Job {
     @OrderBy("changedAt ASC")
     private List<StatusHistory> history = new ArrayList<>();
 
-    protected Job() {
-    }
-
     public Job(String title, String company, String location, String dedupKey,
                ApplicationStatus status, String experience, String jobType, Instant now) {
         this.title = title;
@@ -112,16 +114,4 @@ public class Job {
     public static String normalize(String text) {
         return text.trim().replaceAll("\\s+", " ").toLowerCase(Locale.ROOT);
     }
-
-    public UUID getId() { return id; }
-    public String getDedupKey() { return dedupKey; }
-    public String getTitle() { return title; }
-    public String getCompany() { return company; }
-    public String getLocation() { return location; }
-    public Instant getFirstSeenAt() { return firstSeenAt; }
-    public ApplicationStatus getApplicationStatus() { return applicationStatus; }
-    public String getExperience() { return experience; }
-    public String getJobType() { return jobType; }
-    public List<JobSource> getSources() { return sources; }
-    public List<StatusHistory> getHistory() { return history; }
 }
