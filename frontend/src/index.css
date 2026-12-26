@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+/* Tailwind sizes are rem-based, so raising the root size scales all text and spacing together. */
+html {
+  font-size: 17px;
+}
+
+/* Make dark: variants follow the app's theme toggle (data-theme="dark"), not the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/*
+ * Palette B (stone and teal). Overriding the default scales means existing
+ * gray-* and blue-* classes pick up the new colors without per-file edits.
+ */
+@theme {
+  /* Neutrals: stone instead of gray */
+  --color-gray-50: #fafaf9;
+  --color-gray-100: #f5f5f4;
+  --color-gray-200: #e7e5e4;
+  --color-gray-300: #d6d3d1;
+  --color-gray-400: #a8a29e;
+  --color-gray-500: #78716c;
+  --color-gray-600: #57534e;
+  --color-gray-700: #44403c;
+  --color-gray-800: #292524;
+  --color-gray-900: #1c1917;
+  --color-gray-950: #0c0a09;
+
+  /* Accent: deep teal in light mode, brighter teal in dark mode (the blue-* class names are kept) */
+  --color-blue-50: #f0fdfa;
+  --color-blue-100: #ccfbf1;
+  --color-blue-200: #99f6e4;
+  --color-blue-300: #5eead4;
+  --color-blue-400: #2dd4bf;
+  --color-blue-500: #0d9488;
+  --color-blue-600: #0f766e;
+  --color-blue-700: #115e59;
+  --color-blue-800: #115e59;
+  --color-blue-900: #134e4a;
+  --color-blue-950: #042f2e;
+
+  /* Destructive and error text */
+  --color-red-600: #b91c1c;
+  --color-red-400: #f87171;
+}
