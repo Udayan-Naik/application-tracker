@@ -49,6 +49,25 @@ public class Listing {
     @Column(name = "description_snippet")
     private String descriptionSnippet;
 
+    /** Skill tags from the posting. Kept so a listing can be scored again if the profile changes. */
+    @JdbcTypeCode(SqlTypes.ARRAY)
+    @Column(nullable = false)
+    private String[] skills = new String[0];
+
+    /** Deterministic score, recomputed on every refresh. */
+    @Column(name = "rule_score", nullable = false)
+    private int ruleScore;
+
+    /** Model score, set once for listings on the AI shortlist. Null until the model has scored the listing. */
+    @Column(name = "ai_score")
+    private Integer aiScore;
+
+    @Column(name = "ai_reason")
+    private String aiReason;
+
+    @Column(name = "ai_model")
+    private String aiModel;
+
     @Column(nullable = false, length = 2000)
     private String url;
 
@@ -97,9 +116,31 @@ public class Listing {
         this.firstSeenAt = now;
     }
 
-    public void applyScore(int score, String scoreDetails) {
-        this.score = score;
-        this.scoreDetails = scoreDetails;
+    public void applyRuleScore(int ruleScore, String details) {
+        this.ruleScore = ruleScore;
+        this.scoreDetails = details;
+        refreshFinalScore();
+    }
+
+    public void applyAiScore(int aiScore, String reason, String model) {
+        this.aiScore = aiScore;
+        this.aiReason = reason;
+        this.aiModel = model;
+        refreshFinalScore();
+    }
+
+    public void recordSkills(String[] skills) {
+        this.skills = skills;
+    }
+
+    /** Final ranking value: 70% AI and 30% rule when the model has scored the listing, rule score otherwise. */
+    private void refreshFinalScore() {
+        this.score = aiScore == null ? ruleScore : Math.round(0.7f * aiScore + 0.3f * ruleScore);
+    }
+
+    /** True once the model has scored this listing. */
+    public boolean hasAiScore() {
+        return aiScore != null;
     }
 
     public void markShown(LocalDate day) {
