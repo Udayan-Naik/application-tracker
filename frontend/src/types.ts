@@ -81,7 +81,24 @@ export interface RefreshResult {
     newRawRows: number;
   };
   listingsCreated: number;
+  scoring: {
+    requested: number;
+    scored: number;
+    skipped: number;
+    quotaReached: boolean;
+  };
   shownToday: number;
+}
+
+// A background refresh (POST /feed/refresh, GET /feed/refresh/{id}).
+export interface RefreshRun {
+  id: string;
+  state: "RUNNING" | "DONE" | "FAILED";
+  stage: string;
+  startedAt: string;
+  finishedAt: string | null;
+  result: RefreshResult | null;
+  error: string | null;
 }
 
 export const STATUS_LABELS: Record<ApplicationStatus, string> = {
