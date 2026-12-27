@@ -18,8 +18,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 /**
- * Step 2 of the daily run: turns NEW raw rows into listings, skipping duplicates.
- * Hard filters and scoring are not applied yet; those come in the next milestone.
+ * Step 2 of the daily run: turns NEW raw rows into listings, skipping duplicates. New listings are saved
+ * unscored; the scoring step fills in the model score before selection.
  *
  * Each row runs in its own transaction. If one row fails, only its work is rolled back, and the
  * failure is recorded in a separate transaction. The row stays NEW and is retried on the next run,
@@ -68,11 +68,14 @@ public class FeedProcessor {
         Instant now = Instant.now();
 
         int created = 0;
-        Optional<NormalizedListing> normalized = normalize(row);
+        JsonNode job = mapper.readTree(row.getRawJson());
+        Optional<NormalizedListing> normalized = normalize(row, job);
         if (normalized.isPresent()) {
             NormalizedListing n = normalized.get();
             if (!listings.existsByDedupKey(n.dedupKey())) {
-                listings.save(toListing(n, now));
+                Listing listing = toListing(n, now);
+                listing.recordSkills(FreehireNormalizer.skills(job).toArray(new String[0]));
+                listings.save(listing); // unscored until the scoring step runs
                 created = 1;
             }
         }
@@ -87,11 +90,10 @@ public class FeedProcessor {
                 rawListings.findById(id).ifPresent(row -> row.recordFailure(message, MAX_ATTEMPTS, Instant.now())));
     }
 
-    private Optional<NormalizedListing> normalize(RawListing row) {
+    private Optional<NormalizedListing> normalize(RawListing row, JsonNode job) {
         if (row.getSourceName() != FeedSource.FREEHIRE) {
             throw new IllegalStateException("No normalizer for source " + row.getSourceName());
         }
-        JsonNode job = mapper.readTree(row.getRawJson());
         return FreehireNormalizer.normalize(job);
     }
 
