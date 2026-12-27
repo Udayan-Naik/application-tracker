@@ -21,14 +21,24 @@ public interface ListingRepository extends JpaRepository<Listing, UUID> {
     /** The Today view: listings shown on a given day, highest score first. */
     List<Listing> findByShownOnOrderByScoreDesc(LocalDate shownOn);
 
-    /** Counts today's listings that are still undecided. */
-    long countByShownOnAndStatus(LocalDate shownOn, ListingStatus status);
-
     /** Counts everything shown on a day, whatever its status now, so applying doesn't free up a slot. */
     long countByShownOn(LocalDate shownOn);
 
-    /** Newest first by posting date, falling back to when the listing was first seen. */
+    /** Listings still on a day's list. Applied and removed listings leave the list, which frees their slot. */
+    long countByShownOnAndStatus(LocalDate shownOn, ListingStatus status);
+
+    /** Today's candidates: AI-scored listings first (by final score), then rule-only listings by final score. */
     @Query("select l from Listing l where l.status = :status "
-            + "order by coalesce(l.postedAt, l.firstSeenAt) desc")
-    List<Listing> findNewestByStatus(@Param("status") ListingStatus status, Pageable pageable);
+            + "order by case when l.aiScore is null then 1 else 0 end, l.score desc, "
+            + "coalesce(l.postedAt, l.firstSeenAt) desc")
+    List<Listing> findBestByStatus(@Param("status") ListingStatus status, Pageable pageable);
+
+    /** Every undecided listing, so the rule score can be recomputed on each refresh. */
+    @Query("select l from Listing l where l.status = :status")
+    List<Listing> findUndecided(@Param("status") ListingStatus status);
+
+    /** Top rule-scored listings that the model has not scored yet: the AI shortlist. */
+    @Query("select l from Listing l where l.status = :status and l.aiScore is null "
+            + "order by l.ruleScore desc, coalesce(l.postedAt, l.firstSeenAt) desc")
+    List<Listing> findShortlist(@Param("status") ListingStatus status, Pageable pageable);
 }
