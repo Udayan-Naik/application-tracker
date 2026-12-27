@@ -10,7 +10,9 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
 import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.HexFormat;
+import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
 
@@ -110,6 +112,18 @@ public final class FreehireNormalizer {
             case "contract" -> EmploymentType.CONTRACT;
             default -> null;
         };
+    }
+
+    /** The posting's skill tags, trimmed and without blanks. */
+    public static List<String> skills(JsonNode job) {
+        List<String> out = new ArrayList<>();
+        job.path("skills").forEach(node -> {
+            String skill = node.asString("").trim();
+            if (!skill.isEmpty()) {
+                out.add(skill);
+            }
+        });
+        return out;
     }
 
     static Integer experienceMin(JsonNode job) {
