@@ -4,9 +4,12 @@ import com.udayan.job_tracker.model.FeedSource;
 import com.udayan.job_tracker.model.RawListing;
 import com.udayan.job_tracker.model.RawStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
+import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
 
@@ -35,4 +38,9 @@ public interface RawListingRepository extends JpaRepository<RawListing, UUID> {
     List<RawListing> lockNewById(@Param("id") UUID id);
 
     long countByStatus(RawStatus status);
+
+    /** Deletes rows in the given statuses fetched before the cutoff. Returns how many were deleted. */
+    @Modifying
+    @Query("delete from RawListing r where r.status in :statuses and r.fetchedAt < :cutoff")
+    int deleteFetchedBefore(@Param("statuses") Collection<RawStatus> statuses, @Param("cutoff") Instant cutoff);
 }

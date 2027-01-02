@@ -4,10 +4,13 @@ import com.udayan.job_tracker.model.Listing;
 import com.udayan.job_tracker.model.ListingStatus;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -41,4 +44,12 @@ public interface ListingRepository extends JpaRepository<Listing, UUID> {
     @Query("select l from Listing l where l.status = :status and l.aiScore is null "
             + "order by l.ruleScore desc, coalesce(l.postedAt, l.firstSeenAt) desc")
     List<Listing> findShortlist(@Param("status") ListingStatus status, Pageable pageable);
+
+    /**
+     * Deletes listings in the given statuses whose posting date (or first-seen date, when the source gave none)
+     * is before the cutoff. Returns how many were deleted. The database cascades to listing_sources.
+     */
+    @Modifying
+    @Query("delete from Listing l where l.status in :statuses and coalesce(l.postedAt, l.firstSeenAt) < :cutoff")
+    int deleteOlderThan(@Param("statuses") Collection<ListingStatus> statuses, @Param("cutoff") Instant cutoff);
 }

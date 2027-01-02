@@ -39,6 +39,9 @@ management:
 jobtracker:
   ingestion:
     cron: "0 0 8 * * *"   # daily at 08:00 local time; read at startup, so a change needs a restart
+  cleanup:
+    cron: "0 0 3 * * *"   # daily at 03:00 local time; read at startup, so a change needs a restart
+    retention-days: 30
   sources:
     freehire:
       base-url: ${FREEHIRE_BASE_URL:https://freehire.me}
