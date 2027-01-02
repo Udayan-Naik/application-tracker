@@ -9,6 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -97,6 +98,34 @@ class PreferencesServiceTest {
     @Test
     void enumListTreatsNullAsEmpty() {
         assertThat(PreferencesService.enumList(null, FeedSource.class, "sources")).isEmpty();
+    }
+
+    // skillTagList
+
+    @Test
+    void skillTagListAcceptsCatalogTagsAndLowercases() {
+        Set<String> catalog = Set.of("java", "csharp");
+
+        assertThat(PreferencesService.skillTagList(List.of("Java", " csharp "), catalog))
+                .containsExactly("java", "csharp");
+    }
+
+    @Test
+    void skillTagListRejectsSkillNotInCatalog() {
+        Set<String> catalog = Set.of("java");
+
+        assertThatThrownBy(() -> PreferencesService.skillTagList(List.of("Spring Boot"), catalog))
+                .isInstanceOf(ResponseStatusException.class)
+                .satisfies(e -> assertThat(((ResponseStatusException) e).getStatusCode())
+                        .isEqualTo(HttpStatus.BAD_REQUEST));
+    }
+
+    @Test
+    void skillTagListRemovesDuplicatesAndDropsBlanks() {
+        Set<String> catalog = Set.of("java");
+
+        assertThat(PreferencesService.skillTagList(List.of("java", "JAVA", "  "), catalog))
+                .containsExactly("java");
     }
 
     // runTimeList

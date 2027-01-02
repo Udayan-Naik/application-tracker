@@ -1,5 +1,7 @@
 package com.udayan.job_tracker.service;
 
+import com.udayan.job_tracker.model.SkillCatalog;
+import com.udayan.job_tracker.repository.SkillCatalogRepository;
 import com.udayan.job_tracker.model.EmploymentType;
 import com.udayan.job_tracker.model.FeedSource;
 import com.udayan.job_tracker.model.Profile;
@@ -14,11 +16,13 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 
 /** Reads and updates the profile and search preferences. Both are single rows seeded by V3. */
 @Service
@@ -29,10 +33,18 @@ public class PreferencesService {
 
     private final ProfileRepository profiles;
     private final SearchPreferencesRepository searchPreferences;
+    private final SkillCatalogRepository skillCatalog;
 
-    public PreferencesService(ProfileRepository profiles, SearchPreferencesRepository searchPreferences) {
+    public PreferencesService(ProfileRepository profiles, SearchPreferencesRepository searchPreferences,
+                              SkillCatalogRepository skillCatalog) {
         this.profiles = profiles;
         this.searchPreferences = searchPreferences;
+        this.skillCatalog = skillCatalog;
+    }
+
+    @Transactional(readOnly = true)
+    public List<SkillCatalog> getSkillCatalog() {
+        return skillCatalog.findAllByOrderBySortOrderAsc();
     }
 
     @Transactional(readOnly = true)
@@ -45,8 +57,12 @@ public class PreferencesService {
     public Profile updateProfile(List<String> skills, int yearsExperience, List<String> mustHaveKeywords,
                                  List<String> excludedKeywords, List<String> targetTitles) {
         Profile profile = getProfile();
+        Set<String> catalogTags = new HashSet<>();
+        for (SkillCatalog skill : getSkillCatalog()) {
+            catalogTags.add(skill.getTag());
+        }
         profile.update(
-                cleanList(skills, "skills"),
+                skillTagList(skills, catalogTags),
                 yearsExperience,
                 cleanList(mustHaveKeywords, "mustHaveKeywords"),
                 cleanList(excludedKeywords, "excludedKeywords"),
@@ -76,6 +92,31 @@ public class PreferencesService {
                 runTimeList(runTimes),
                 Instant.now());
         return searchPreferences.save(prefs);
+    }
+
+    /**
+     * Accepts only tags that exist in the skill catalog. Input is trimmed and lowercased, and duplicates are
+     * removed. Anything else is rejected with a 400 so free text cannot reach the database.
+     */
+    static String[] skillTagList(List<String> values, Set<String> catalogTags) {
+        if (values == null) {
+            return new String[0];
+        }
+        Set<String> result = new java.util.LinkedHashSet<>();
+        for (String raw : values) {
+            if (raw == null || raw.isBlank()) {
+                continue;
+            }
+            String tag = raw.trim().toLowerCase(Locale.ROOT);
+            if (!catalogTags.contains(tag)) {
+                throw badRequest("skills has unknown skill: " + raw);
+            }
+            result.add(tag);
+        }
+        if (result.size() > MAX_ITEMS) {
+            throw badRequest("skills can have at most " + MAX_ITEMS + " items");
+        }
+        return result.toArray(new String[0]);
     }
 
     /**
