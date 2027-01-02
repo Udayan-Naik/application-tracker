@@ -10,14 +10,8 @@ import com.udayan.job_tracker.service.ListingCleanupService;
 import jakarta.persistence.EntityManager;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
-import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
-import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
-import org.testcontainers.junit.jupiter.Container;
-import org.testcontainers.junit.jupiter.Testcontainers;
-import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -26,19 +20,11 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Runs the cleanup deletes against a real Postgres (started in Docker), with the real Flyway migrations applied.
- * Each test rolls back, so tests do not see each other's rows.
+ * Runs the cleanup deletes against a real Postgres with the real Flyway migrations applied.
  */
-@DataJpaTest
-@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Testcontainers
 @Import(ListingCleanupService.class)
 @TestPropertySource(properties = "jobtracker.cleanup.retention-days=30")
-class ListingCleanupRepositoryTest {
-
-    @Container
-    @ServiceConnection
-    static final PostgreSQLContainer POSTGRES = new PostgreSQLContainer("postgres:16");
+class ListingCleanupRepositoryTest extends PostgresRepositoryTest {
 
     private static final Instant NOW = Instant.parse("2027-02-15T03:00:00Z");
     private static final Instant OLD = NOW.minus(40, ChronoUnit.DAYS);

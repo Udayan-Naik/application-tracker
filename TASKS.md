@@ -108,10 +108,11 @@ Security and setup
 
 Tests
 
-- [ ] Unit tests for `RuleScoringService` (skills cap, title match, recency decay)
-- [ ] Tests for `FeedService.selectForToday` (daily limit, dismiss refill) and `FeedProcessor` (retry up to 3 attempts, then FAILED)
+- [x] Unit tests for `RuleScoringService` (skills cap, title match, recency decay)
+- [x] Tests for `FeedService.selectForToday` (daily limit, dismiss refill) and the ranking and shortlist queries
+- [ ] Tests for `FeedProcessor` (retry up to 3 attempts, then FAILED)
 - [ ] Test for `ApiTokenFilter` (missing, wrong, and valid token)
-- [x] Re-enable Testcontainers so the JPQL queries and Flyway migrations run against Postgres in tests (cleanup queries covered; `findBestByStatus` and `findShortlist` still need tests)
+- [x] Re-enable Testcontainers so the JPQL queries and Flyway migrations run against Postgres in tests (shared Postgres container in `PostgresRepositoryTest`)
 - [ ] Add CI that runs `./mvnw test` and `npm run build`
 
 Feed behaviour
