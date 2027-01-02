@@ -38,7 +38,7 @@ management:
 
 jobtracker:
   ingestion:
-    cron: "0 0 */6 * * *"   # every 6 hours
+    cron: "0 0 8 * * *"   # daily at 08:00 local time; read at startup, so a change needs a restart
   sources:
     freehire:
       base-url: ${FREEHIRE_BASE_URL:https://freehire.me}
