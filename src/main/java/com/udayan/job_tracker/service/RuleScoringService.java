@@ -33,12 +33,6 @@ public class RuleScoringService {
     static final int RECENCY_POINTS = 15;
     static final int RECENCY_WINDOW_DAYS = 15;
 
-    private static final Map<String, String> ALIASES = Map.of(
-            "spring boot", "spring",
-            "postgres", "postgresql",
-            "node js", "node-js",
-            "nodejs", "node-js");
-
     private final ListingRepository listings;
     private final ObjectMapper mapper;
 
@@ -65,13 +59,13 @@ public class RuleScoringService {
     public Result score(String title, List<String> listingSkills, Instant postedAt, Instant firstSeenAt,
                         Profile profile, Instant now) {
         Set<String> listingSet = listingSkills.stream()
-                .map(RuleScoringService::normalizeSkill)
+                .map(s -> s.trim().toLowerCase(Locale.ROOT))
                 .filter(s -> !s.isEmpty())
                 .collect(Collectors.toSet());
 
         List<String> matchedSkills = new java.util.ArrayList<>();
         for (String skill : profile.getSkills()) {
-            String key = normalizeSkill(skill);
+            String key = skill.trim().toLowerCase(Locale.ROOT);
             if (!key.isEmpty() && listingSet.contains(key) && !matchedSkills.contains(key)) {
                 matchedSkills.add(key);
             }
@@ -106,13 +100,4 @@ public class RuleScoringService {
         return new Result(total, mapper.writeValueAsString(details));
     }
 
-    /** Lowercase, collapse spaces, apply aliases, then join words with hyphens to match freehire's tags. */
-    static String normalizeSkill(String raw) {
-        if (raw == null) {
-            return "";
-        }
-        String s = raw.trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
-        s = ALIASES.getOrDefault(s, s);
-        return s.replace(' ', '-');
-    }
 }

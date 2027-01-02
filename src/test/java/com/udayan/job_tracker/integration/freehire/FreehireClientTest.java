@@ -20,7 +20,7 @@ import static org.springframework.test.web.client.response.MockRestResponseCreat
 class FreehireClientTest {
 
     private static final FeedQuery QUERY = new FeedQuery(
-            List.of("Java", "Spring Boot", "Postgres"),
+            List.of("java", "spring", "postgresql"),
             List.of("REMOTE", "ON_SITE"),
             List.of("FULL_TIME"),
             4);
@@ -121,9 +121,6 @@ class FreehireClientTest {
 
     @Test
     void mapsSettingNamesToFreehireValues() {
-        assertThat(FreehireClient.skillTag("Spring Boot")).isEqualTo("spring");
-        assertThat(FreehireClient.skillTag("Postgres")).isEqualTo("postgresql");
-        assertThat(FreehireClient.skillTag("Node JS")).isEqualTo("node-js");
         assertThat(FreehireClient.workModeParam("ON_SITE")).isEqualTo("onsite");
         assertThat(FreehireClient.employmentParam("CONTRACT")).isEqualTo("contract");
     }

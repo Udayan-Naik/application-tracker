@@ -7,6 +7,7 @@ import com.udayan.job_tracker.model.FeedSource;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
+import org.springframework.web.util.UriBuilder;
 import tools.jackson.databind.JsonNode;
 
 import java.util.ArrayList;
@@ -31,10 +32,6 @@ public class FreehireClient implements JobFeedClient {
             "experience_include_unspecified", "true",
             "sort", "posted_at",
             "order", "desc");
-
-    private static final Map<String, String> SKILL_ALIASES = Map.of(
-            "spring boot", "spring",
-            "postgres", "postgresql");
 
     private final RestClient restClient;
     private final int maxPages;
@@ -98,8 +95,8 @@ public class FreehireClient implements JobFeedClient {
                 .body(JsonNode.class);
     }
 
-    private static void addSettingParams(org.springframework.web.util.UriBuilder uri, FeedQuery query) {
-        List<String> skills = query.skills().stream().map(FreehireClient::skillTag).distinct().toList();
+    private static void addSettingParams(UriBuilder uri, FeedQuery query) {
+        List<String> skills = query.skills().stream().map(s -> s.trim().toLowerCase(Locale.ROOT)).distinct().toList();
         if (!skills.isEmpty()) {
             uri.queryParam("skills", String.join(",", skills));
         }
@@ -113,11 +110,6 @@ public class FreehireClient implements JobFeedClient {
         }
         // Jobs asking for more than your years plus one are dropped; jobs with no stated requirement are kept.
         uri.queryParam("experience_years_max", query.yearsExperience() + 1);
-    }
-
-    static String skillTag(String skill) {
-        String key = skill.trim().toLowerCase(Locale.ROOT).replaceAll("\\s+", " ");
-        return SKILL_ALIASES.getOrDefault(key, key.replace(' ', '-'));
     }
 
     static String workModeParam(String mode) {
