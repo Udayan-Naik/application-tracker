@@ -1,0 +1,807 @@
+{
+  "data": [
+    {
+      "public_slug": "java-spring-boot-savvy-search-l2ggcfam",
+      "source": "manatal",
+      "source_type": "ats",
+      "manually_added": false,
+      "external_id": "savvysearch:L8647993",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-savvy-search-l2ggcfam?src=web",
+      "title": "Java Spring Boot",
+      "company": "Savvy Search",
+      "company_slug": "savvy-search",
+      "location": "Coimbatore, Tamil Nadu, India",
+      "description": "\u003cp\u003e\u003cstrong\u003eJob Title:\u003c/strong\u003e Java Spring Boot Developer\u003cbr\u003e\u003cstrong\u003eLocation:\u003c/strong\u003e Coimbatore, Tamil Nadu\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eCompany Overview:\u003c/strong\u003e\u003cbr\u003eA progressive technology firm specializing in scalable and high-performance software solutions.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eJob Summary:\u003c/strong\u003e\u003cbr\u003eDesign, develop, and maintain Java-based applications using the Spring Boot framework, ensuring robustness and scalability.\u003c/p\u003e\n\u003cp\u003e\u003cstrong\u003eQualifications:\u003c/strong\u003e\u003c/p\u003e\n\u003cul\u003e\u003cli\u003e5-6 years of Java development experience\u003c/li\u003e\u003cli\u003eStrong proficiency in Spring Boot for application development\u003c/li\u003e\u003cli\u003eExpertise in microservices architecture and RESTful APIs\u003c/li\u003e\u003cli\u003eProficiency in SQL; experience with NoSQL databases is a plus\u003c/li\u003e\u003cli\u003eFamiliarity with Git, CI/CD, and unit testing frameworks\u003c/li\u003e\u003cli\u003eProblem-solving skills with the ability to troubleshoot complex issues\u003c/li\u003e\u003c/ul\u003e\n\u003cp\u003e\u003cstrong\u003eEmployee Benefits:\u003c/strong\u003e\u003cbr\u003eCompetitive salary ranging from 8 to 17 LPA, morning shift timings, immediate joining",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "ci-cd",
+        "git",
+        "java",
+        "microservices",
+        "nosql",
+        "rest",
+        "spring",
+        "sql",
+        "unit-testing"
+      ],
+      "cities": [
+        "Coimbatore"
+      ],
+      "metros": [
+        "Coimbatore (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "auto_apply_available": true,
+      "apply_questions": 0,
+      "posted_at": "2026-12-20T11:44:19Z",
+      "created_at": "2026-12-20T11:44:19Z",
+      "updated_at": "2026-12-20T11:44:19Z",
+      "last_seen_at": "2026-12-20T11:44:19Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "experience_years_min": 5,
+        "category": "other",
+        "posting_language": "en",
+        "requirements": [
+          {
+            "text": "5-6 years of Java development experience",
+            "priority": "required"
+          },
+          {
+            "text": "Strong proficiency in Spring Boot for application development",
+            "priority": "required"
+          },
+          {
+            "text": "Expertise in microservices architecture and RESTful APIs",
+            "priority": "required"
+          },
+          {
+            "text": "Proficiency in SQL; experience with NoSQL databases is a plus",
+            "priority": "required"
+          },
+          {
+            "text": "Familiarity with Git, CI/CD, and unit testing frameworks",
+            "priority": "required"
+          },
+          {
+            "text": "Problem-solving skills with the ability to troubleshoot complex issues",
+            "priority": "required"
+          }
+        ]
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 102,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-srm-technologies-7da2gtld",
+      "source": "shine",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":20105657",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-srm-technologies-7da2gtld?src=web",
+      "title": "Java Spring Boot",
+      "company": "SRM Technologies",
+      "company_slug": "srm-technologies",
+      "location": "India",
+      "description": "Java Spring Boot\n\nCompany: SRM Technologies\nJob Location: Remote (Work from home), India\nEmployment Type: Full-time\nExperience Required: 3 - 15 years\n\nThis a Full Remote job, the offer is available from: Asia, South Asia, APAC, India\n\nThis is a remote position.\n\nob Description: Java Spring Boot Developer\n\nExperience: 315 Years\n\nJob Summary\n\nWe are looking for a skilled Java Spring Boot Developer with 315 years of experience in developing, designing, and maintaining scalable Java-based applications.\n\nKey Responsibilities\n\n Develop and maintain applications using Java and Spring Boot.\n Design and develop RESTful APIs and microservices.\n Work with databases such as MySQL, Oracle, or PostgreSQL.\n Write clean, efficient, and reusable code.\n Troubleshoot, debug, and resolve application issues.\n Collaborate with cross-functional teams to deliver quality software.\n Participate in code reviews, testing, and application deployment.\n\nRequired Skills\n\n Strong knowledge of Core Java and OOP",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "work_mode": "remote",
+      "skills": [
+        "api",
+        "ci-cd",
+        "cloud",
+        "developer-experience",
+        "docker",
+        "git",
+        "gradle",
+        "java",
+        "kubernetes",
+        "maven",
+        "microservices",
+        "mysql",
+        "oop",
+        "oracle",
+        "postgresql",
+        "rdbms",
+        "rest",
+        "spring",
+        "sql",
+        "unit-testing"
+      ],
+      "cities": [],
+      "metros": [],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "remote": true,
+      "posted_at": "2026-11-20T04:55:22Z",
+      "created_at": "2026-11-22T03:37:48Z",
+      "updated_at": "2026-11-22T03:37:48Z",
+      "last_seen_at": "2026-12-15T21:07:45Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "experience_years_min": 3,
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 300,
+      "applied_count": 2,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "stale",
+        "age_days": 23,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-full-stack-cloud-ai-senior-engineer-dassault-systemes-nq73zrmm",
+      "source": "dassault",
+      "source_type": "company",
+      "manually_added": false,
+      "external_id": ":551301",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-full-stack-cloud-ai-senior-engineer-dassault-systemes-nq73zrmm?src=web",
+      "title": "Java-Spring Boot-Full Stack Cloud \u0026 AI Senior Engineer",
+      "company": "Dassault Systèmes",
+      "company_slug": "dassault-systemes",
+      "location": "Pune, India",
+      "description": "\u003cp\u003e\u003cspan\u003e\u003cstrong\u003e\u003cu\u003eJava-Spring Boot-Full Stack Cloud \u0026amp; AI Senior Engineer\u003c/u\u003e\u003c/strong\u003e\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan\u003eUnlock your potential with Dassault Systèmes, a global leader in Scientific Software Engineering as \u003cstrong\u003eJava-Spring Boot-Full Stack Cloud \u0026amp; AI Senior Engineer in Pune\u003c/strong\u003e!\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan\u003eWe are seeking a highly skilled Principal Full-Stack Cloud \u0026amp; AI Engineer to drive rapid delivery through AI-assisted software engineering. In this role, you will design, architect, develop and deploy high-performance, cloud-native applications using Java, Spring Boot and React, while seamlessly integrating Generative AI capabilities into our core platform.\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan\u003e\u003cstrong\u003e\u003cu\u003eRole Description \u0026amp; Responsibilities\u003c/u\u003e\u003c/strong\u003e\u003c/span\u003e\u003c/p\u003e\u003cp\u003e\u003cspan\u003eYou will lead the development of robust, scalable cloud-native applications using Java and Spring Boot, complemented by TypeScript and React frontends, with deep integration into enterprise data",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "agile",
+        "ai",
+        "aws",
+        "claude-code",
+        "cloud",
+        "cloud-native",
+        "cloudwatch",
+        "distributed-systems",
+        "ec2",
+        "ecs",
+        "eks",
+        "gdpr",
+        "generative-ai",
+        "grafana",
+        "hipaa",
+        "iam",
+        "java",
+        "kafka",
+        "kinesis",
+        "kubernetes",
+        "lambda",
+        "mysql",
+        "observability",
+        "postgresql",
+        "prometheus",
+        "python",
+        "react",
+        "sns",
+        "spring",
+        "spring-security",
+        "sqs",
+        "tdd",
+        "typescript",
+        "vpc"
+      ],
+      "cities": [
+        "Pune"
+      ],
+      "metros": [
+        "Pune (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "is_tech": "tech",
+      "experience_level": "senior",
+      "category": "fullstack",
+      "education_level": "bachelor",
+      "posted_at": "2026-12-24T06:12:08Z",
+      "created_at": "2026-12-24T12:11:31Z",
+      "updated_at": "2026-12-24T12:11:31Z",
+      "last_seen_at": "2026-12-24T12:11:31Z",
+      "closed_at": null,
+      "enrichment": {
+        "seniority": "senior",
+        "experience_years_min": 8,
+        "education_level": "bachelor",
+        "category": "fullstack",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 201,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      }
+    },
+    {
+      "public_slug": "java-spring-boot-developer-intern-unpaid-thecodershub-rqvkbfut",
+      "source": "cutshort",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":6b2a2d41e2d2e76c3bf33b1c",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-developer-intern-unpaid-thecodershub-rqvkbfut?src=web",
+      "title": "Java Spring Boot Developer Intern (Unpaid)",
+      "company": "TheCodersHub",
+      "company_slug": "thecodershub",
+      "location": "India",
+      "description": "\u003cp\u003e\u003cstrong\u003eAbout the Role\u003c/strong\u003e TheCodersHub is looking for a motivated \u003cstrong\u003eJava Spring Boot Developer Intern\u003c/strong\u003e to join our team. This is a great opportunity for freshers and students (0 years of experience) to gain hands-on experience with real-world backend and full-stack development.\u003c/p\u003e\u003cp\u003e\u003cstrong\u003eKey Details\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eRole:\u003c/strong\u003e Java Spring Boot Developer Intern (Unpaid)\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eWork Mode:\u003c/strong\u003e Flexible, Remote (at least 3 hours overlap with IST / GMT+05:30)\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eCommitment:\u003c/strong\u003e 5 hours per day\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eTech Stack \u0026amp; Skills\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eJava\u003c/li\u003e\u003cli\u003eSpring Boot\u003c/li\u003e\u003cli\u003ePostgreSQL\u003c/li\u003e\u003cli\u003eAmazon Web Services (AWS)\u003c/li\u003e\u003cli\u003eGitHub\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eWhat We Offer\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eStructured courses and hands-on mentorship to help you grow\u003c/li\u003e\u003cli\u003eCertificate upon successful completion of the internship\u003c/li\u003e\u003cli\u003eFlexible remote working hours\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eHow to Apply\u003c/strong\u003e Interested",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "work_mode": "remote",
+      "skills": [
+        "aws",
+        "github",
+        "java",
+        "postgresql",
+        "spring"
+      ],
+      "cities": [],
+      "metros": [],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "experience_level": "intern",
+      "remote": true,
+      "posted_at": "2026-12-22T07:56:49Z",
+      "created_at": "2026-12-23T02:47:05Z",
+      "updated_at": "2026-12-23T02:47:05Z",
+      "last_seen_at": "2026-12-23T02:47:05Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "salary_max": 12,
+        "salary_currency": "INR",
+        "salary_period": "year",
+        "seniority": "intern",
+        "experience_years_min": 0,
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 272,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-developer-with-camunda-bpm-cognizant-c3555g5l",
+      "source": "foundit",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":70387804",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-developer-with-camunda-bpm-cognizant-c3555g5l?src=web",
+      "title": "Java - Spring Boot Developer with Camunda BPM",
+      "company": "Cognizant",
+      "company_slug": "cognizant",
+      "location": "Pune",
+      "description": "\u003cp\u003e\u003cstrong\u003eRoles and Responsibilities\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003eCollaborate with cross-functional teams to identify requirements and deliver high-quality solutions on time.\u003c/li\u003e\u003cli\u003eDesign, develop, test, deploy and maintain complex software applications using Java/J2EE technologies such as Spring Boot.\u003c/li\u003e\u003cli\u003eImplement microservices architecture to improve scalability, reliability, and maintainability of the system.\u003c/li\u003e\u003cli\u003eIntegrate Hibernate for database interactions and SQL queries to ensure efficient data storage and retrieval.\u003c/li\u003e\u003cli\u003eWork closely with stakeholders to understand business needs and translate them into technical specifications.\u003c/li\u003e\u003c/ul\u003e\u003cp\u003e\u003cstrong\u003eDesired Candidate Profile\u003c/strong\u003e\u003c/p\u003e\u003cul\u003e\u003cli\u003e7-10 years of experience in developing enterprise-level applications using Java/J2EE technologies like Spring Boot.\u003c/li\u003e\u003cli\u003eStrong understanding of Microservices architecture principles and implementation best practices.\u003c/li\u003e\u003cli\u003eProficiency in working with Hibernate for database",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "camunda",
+        "hibernate",
+        "j2ee",
+        "java",
+        "microservices",
+        "spring",
+        "sql"
+      ],
+      "cities": [
+        "Pune"
+      ],
+      "metros": [
+        "Pune (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "posted_at": "2026-12-21T00:00:00Z",
+      "created_at": "2026-12-23T04:55:34Z",
+      "updated_at": "2026-12-23T04:55:34Z",
+      "last_seen_at": "2026-12-23T04:55:34Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "category": "other",
+        "posting_language": "en",
+        "requirements": [
+          {
+            "text": "7-10 years of experience in developing enterprise-level applications using Java/J2EE technologies like Spring Boot.",
+            "priority": "preferred"
+          },
+          {
+            "text": "Strong understanding of Microservices architecture principles and implementation best practices.",
+            "priority": "preferred"
+          },
+          {
+            "text": "Proficiency in working with Hibernate for database interactions and SQL queries.",
+            "priority": "preferred"
+          },
+          {
+            "text": "Experience with Camunda BPM (formerly Activiti) workflow management system is an added advantage.",
+            "priority": "preferred"
+          }
+        ]
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 0,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-assistant-manager-deloitte-consulting-india-private-limited-laakjiv7",
+      "source": "foundit",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":70348294",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-assistant-manager-deloitte-consulting-india-private-limited-laakjiv7?src=web",
+      "title": "Java Spring Boot - Assistant Manager",
+      "company": "Deloitte Consulting India Private Limited",
+      "company_slug": "deloitte-consulting-india",
+      "location": "Pune",
+      "description": "\u003ch2\u003e\u003cbr/\u003e\u003c/h2\u003e\u003cp\u003eWe are seeking an experienced Assistant Manager to join our team in Pune, specializing in Java Spring Boot. This role involves overseeing software development projects, mentoring junior developers, and ensuring high-quality deliverables in an Engineering as a Service environment.\u003c/p\u003e\u003ch2\u003e\u003cstrong\u003eResponsibilities\u003c/strong\u003e\u003c/h2\u003e\u003cul\u003e\u003cli\u003eAssist in managing the software development team and projects.\u003c/li\u003e\u003cli\u003eCollaborate with cross-functional teams to define, design, and implement new features.\u003c/li\u003e\u003cli\u003eEnsure the quality of deliverables through code reviews and testing procedures.\u003c/li\u003e\u003cli\u003eParticipate in architecture and design discussions and provide recommendations.\u003c/li\u003e\u003cli\u003eTroubleshoot and resolve issues in the development and production environments.\u003c/li\u003e\u003cli\u003eMentor and guide junior developers in best practices and coding standards.\u003c/li\u003e\u003c/ul\u003e\u003ch2\u003e\u003cstrong\u003eSkills and Qualifications\u003c/strong\u003e\u003c/h2\u003e\u003cul\u003e\u003cli\u003e6-10 years of experience in software development with a focus on Java and",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "aws",
+        "azure",
+        "cloud",
+        "css",
+        "git",
+        "html",
+        "java",
+        "microservices",
+        "mysql",
+        "postgresql",
+        "rdbms",
+        "rest",
+        "spring",
+        "version-control"
+      ],
+      "cities": [
+        "Pune"
+      ],
+      "metros": [
+        "Pune (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "posted_at": "2026-12-18T00:00:00Z",
+      "created_at": "2026-12-18T17:52:08Z",
+      "updated_at": "2026-12-18T17:52:08Z",
+      "last_seen_at": "2026-12-18T17:52:08Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "experience_years_min": 6,
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 103,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-full-stack-developer-deloitte-consulting-india-private-limited-vzdnzaen",
+      "source": "foundit",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":70348288",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-full-stack-developer-deloitte-consulting-india-private-limited-vzdnzaen?src=web",
+      "title": "Java Spring Boot Full Stack Developer",
+      "company": "Deloitte Consulting India Private Limited",
+      "company_slug": "deloitte-consulting-india",
+      "location": "Bengaluru - Bangalore",
+      "description": "\u003cp\u003eWe are seeking a highly skilled and experienced Senior Java Full Stack Developer with expertise in React JS to join our Wholesale Credit Risk team. The ideal candidate will have a strong background in developing and maintaining complex financial applications, with a focus on delivering high-quality solutions that meet the needs of our business. This role requires a deep understanding of both front-end and back-end technologies, as well as a keen eye for detail and a passion for continuous improvement.\u003c/p\u003e\u003ch3\u003e\u003cstrong\u003eKey Responsibilities\u003c/strong\u003e\u003c/h3\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eFull Stack Development:\u003c/strong\u003e Design, develop, and maintain robust and scalable web applications using Java for the back-end and React JS for the front-end.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eSystem Integration:\u003c/strong\u003e Collaborate with cross-functional teams to integrate various systems and ensure seamless data flow and functionality.\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eCode Quality:\u003c/strong\u003e Write clean, maintainable, and efficient code, and conduct",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "aws",
+        "azure",
+        "ci-cd",
+        "cloud",
+        "css",
+        "docker",
+        "gcp",
+        "git",
+        "hibernate",
+        "html",
+        "java",
+        "jenkins",
+        "kubernetes",
+        "mongodb",
+        "oracle",
+        "react",
+        "rest",
+        "spring",
+        "sql",
+        "system-integration",
+        "version-control"
+      ],
+      "cities": [
+        "Bengaluru"
+      ],
+      "metros": [
+        "Bengaluru (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "is_tech": "tech",
+      "category": "fullstack",
+      "posted_at": "2026-12-18T00:00:00Z",
+      "created_at": "2026-12-18T17:52:08Z",
+      "updated_at": "2026-12-18T17:52:08Z",
+      "last_seen_at": "2026-12-18T17:52:08Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "category": "fullstack",
+        "posting_language": "en",
+        "requirements": [
+          {
+            "text": "Experience: 7+ in full stack development, with a strong focus on Java and React JS.",
+            "priority": "required"
+          },
+          {
+            "text": "Proficiency in Java, Spring Framework, and Hibernate.",
+            "priority": "required"
+          },
+          {
+            "text": "Extensive experience with front-end technologies, including React JS, HTML5, CSS3, and Java .",
+            "priority": "required"
+          },
+          {
+            "text": "Knowledge of RESTful APIs and web services.",
+            "priority": "required"
+          },
+          {
+            "text": "Familiarity with database technologies such as SQL, Oracle, or MongoDB.",
+            "priority": "required"
+          },
+          {
+            "text": "Experience with version control systems like Git.",
+            "priority": "required"
+          },
+          {
+            "text": "Understanding of CI/CD pipelines and tools like Jenkins, Docker, and Kubernetes.",
+            "priority": "required"
+          },
+          {
+            "text": "Knowledge of cloud platforms such as AWS, Azure, or Google Cloud is a plus.",
+            "priority": "required"
+          },
+          {
+            "text": "Bachelor's or Master's degree in Computer Science, Information Technology, or a related field.",
+            "priority": "required"
+          }
+        ]
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 159,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "fresh",
+        "age_days": 0,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-developer-honeybee-tech-solutions-private-limited-53hktr6e",
+      "source": "shine",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":20212967",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-developer-honeybee-tech-solutions-private-limited-53hktr6e?src=web",
+      "title": "Java Spring Boot Developer",
+      "company": "Honeybee Tech Solutions Private Limited",
+      "company_slug": "honeybee-tech-solutions",
+      "location": "Pune, Maharashtra",
+      "description": "This role is perfect for you if you have a solid background in Java and a good understanding of the Spring Boot framework. As a Java Spring Boot Developer, you will play a key role in creating and enhancing applications that align with our clients' needs. You will work closely with cross-functional teams, ensuring that each feature is designed effectively to provide excellent performance and user experience.\n\nIn this position, you will focus on the design, implementation, and maintenance of Java applications using Spring Boot. Your responsibilities will include writing clean and efficient code, actively participating in code reviews to foster knowledge sharing among peers, and troubleshooting any issues that arise in existing applications.\n\nYou will be engaged in:\n\n- Developing and maintaining Java applications leveraging the Spring Boot framework.\n- Collaborating with product managers and designers to interpret requirements into actionable technical specifications.\n- Ensuring high",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "git",
+        "java",
+        "microservices",
+        "rest",
+        "spring",
+        "version-control"
+      ],
+      "cities": [
+        "Pune"
+      ],
+      "metros": [
+        "Pune (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "posted_at": "2026-12-10T00:33:32Z",
+      "created_at": "2026-12-10T23:06:24Z",
+      "updated_at": "2026-12-10T23:06:24Z",
+      "last_seen_at": "2026-12-20T03:47:39Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 143,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "stale",
+        "age_days": 15,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-developer-client-flipkart-1-to-2-years-contract-kk-tek-group-g3rpaww6",
+      "source": "shine",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":20205446",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-developer-client-flipkart-1-to-2-years-contract-kk-tek-group-g3rpaww6?src=web",
+      "title": "Java Spring Boot Developer | Client Flipkart | 1 To 2 Years Contract",
+      "company": "KK Tek Group",
+      "company_slug": "kk-tek-group",
+      "location": "Bangalore, Karnataka",
+      "description": "Requirement:\n\n4+ Years of Software development experience in Java Programming.Having knowledge on Scala will be added advantage.Excellent core Java programming skills including multi-threadingDesign, Develop, build enterprise applications using Java and associated technologiesExpert level knowledge in Spring Boot (includes spring core, spring web MVC/Webflux)Restful web service architecture and API managementSolid foundation in data structures, algorithms, and software design NoSQL systems such as MongoDB, RedisExperience in Mysql will be an added advantage.Deep understanding of the project lifecycle process, able to define a comprehensive solution leading towards a common vision. .",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "java",
+        "mongodb",
+        "mvc",
+        "mysql",
+        "nosql",
+        "rest",
+        "scala",
+        "spring"
+      ],
+      "cities": [
+        "Bengaluru"
+      ],
+      "metros": [
+        "Bengaluru (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "posted_at": "2026-12-08T03:20:40Z",
+      "created_at": "2026-12-10T00:39:55Z",
+      "updated_at": "2026-12-10T00:39:55Z",
+      "last_seen_at": "2026-12-23T15:21:50Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "experience_years_min": 4,
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 143,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "stale",
+        "age_days": 15,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    },
+    {
+      "public_slug": "java-spring-boot-developer-honeybee-tech-solutions-private-limited-lz6iwf3n",
+      "source": "shine",
+      "source_type": "aggregator",
+      "manually_added": false,
+      "external_id": ":20202074",
+      "url": "",
+      "apply_url": "https://freehire.me/api/v1/go/java-spring-boot-developer-honeybee-tech-solutions-private-limited-lz6iwf3n?src=web",
+      "title": "Java Spring Boot Developer",
+      "company": "Honeybee Tech Solutions Private Limited",
+      "company_slug": "honeybee-tech-solutions",
+      "location": "Bangalore, Karnataka",
+      "description": "Role Summary\nThis position is perfect for individuals with a strong foundation in Java development who are experienced in using the Spring Boot framework. The Java Spring Boot Developer will play a key role in creating robust software solutions tailored to meet specific client requirements.\n\nResponsibilities\n- Develop and maintain scalable applications leveraging Java and Spring Boot.\n- Collaborate with teams across the organization to establish, design, and implement new features.\n- Identify and resolve application issues to enhance performance and reliability.\n- Conduct code reviews to uphold quality standards and best practices in development.\n- Stay current with new technologies and industry developments to refine our software development approaches.\n\nMust-Have Skills\n- Strong expertise in Java programming language.\n- In-depth experience with the Spring Boot framework.\n- Knowledge of RESTful APIs and microservices architecture.\n- Familiarity with database management systems and",
+      "countries": [
+        "in"
+      ],
+      "regions": [
+        "apac"
+      ],
+      "skills": [
+        "api",
+        "aws",
+        "azure",
+        "cloud",
+        "containerization",
+        "docker",
+        "java",
+        "kubernetes",
+        "microservices",
+        "rest",
+        "spring",
+        "sql"
+      ],
+      "cities": [
+        "Bengaluru"
+      ],
+      "metros": [
+        "Bengaluru (IN)"
+      ],
+      "collections": [],
+      "perks": [],
+      "engagement": [],
+      "posted_at": "2026-12-07T21:32:57Z",
+      "created_at": "2026-12-10T04:59:17Z",
+      "updated_at": "2026-12-10T04:59:17Z",
+      "last_seen_at": "2026-12-22T22:42:52Z",
+      "closed_at": null,
+      "enrichment": {
+        "employment_type": "full_time",
+        "category": "other",
+        "posting_language": "en"
+      },
+      "enriched_at": null,
+      "enrichment_version": 0,
+      "view_count": 119,
+      "applied_count": 0,
+      "upvote_count": 0,
+      "downvote_count": 0,
+      "my_vote": 0,
+      "reality": {
+        "class": "stale",
+        "age_days": 15,
+        "repost_count": 1,
+        "mass_posting_count": 1,
+        "fake_freshness": false
+      },
+      "employment_type": "full_time"
+    }
+  ],
+  "meta": {
+    "total": 31036,
+    "limit": 10,
+    "offset": 0
+  }
+}

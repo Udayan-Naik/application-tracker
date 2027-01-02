@@ -61,6 +61,46 @@ export interface Application {
   history: StatusChange[];
 }
 
+// Today's feed (GET /feed/today and POST /feed/refresh).
+export interface TodayListing {
+  id: string;
+  title: string;
+  company: string;
+  location: string | null;
+  workMode: WorkMode | null;
+  jobType: JobType | null;
+  url: string | null;
+  postedAt: string | null;
+  status: string;
+}
+
+export interface RefreshResult {
+  fetch: {
+    fetchedBySource: Record<string, number>;
+    errorsBySource: Record<string, string>;
+    newRawRows: number;
+  };
+  listingsCreated: number;
+  scoring: {
+    requested: number;
+    scored: number;
+    skipped: number;
+    quotaReached: boolean;
+  };
+  shownToday: number;
+}
+
+// A background refresh (POST /feed/refresh, GET /feed/refresh/{id}).
+export interface RefreshRun {
+  id: string;
+  state: "RUNNING" | "DONE" | "FAILED";
+  stage: string;
+  startedAt: string;
+  finishedAt: string | null;
+  result: RefreshResult | null;
+  error: string | null;
+}
+
 export const STATUS_LABELS: Record<ApplicationStatus, string> = {
   SAVED: "Saved",
   APPLIED: "In progress",

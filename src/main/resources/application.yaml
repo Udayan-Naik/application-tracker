@@ -14,6 +14,16 @@ spring:
   profiles:
     active: local
   ai:
+    model:
+      # One chat provider at a time. Set AI_CHAT_PROVIDER=ollama to use the local model again.
+      chat: ${AI_CHAT_PROVIDER:google-genai}
+    google:
+      genai:
+        # Set GEMINI_API_KEY in your environment. Never commit the key.
+        api-key: ${GEMINI_API_KEY:}
+        chat:
+          # gemini-2.5-flash-lite, gemini-2.5-flash, or gemma-4-31b-it. Check free-tier limits in AI Studio.
+          model: ${GEMINI_MODEL:gemma-4-26b-a4b-it}
     ollama:
       base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
       chat:
@@ -28,11 +38,24 @@ management:
 
 jobtracker:
   ingestion:
-    cron: "0 0 */6 * * *"   # every 6 hours
+    cron: "0 0 8 * * *"   # daily at 08:00 local time; read at startup, so a change needs a restart
+  cleanup:
+    cron: "0 0 3 * * *"   # daily at 03:00 local time; read at startup, so a change needs a restart
+    retention-days: 30
   sources:
+    freehire:
+      base-url: ${FREEHIRE_BASE_URL:https://freehire.me}
+      api-key: ${FREEHIRE_API_KEY:}
+      page-size: 10
+      max-pages: 3
     adzuna:
       app-id: ${ADZUNA_APP_ID:}
       app-key: ${ADZUNA_APP_KEY:}
+  scoring:
+    gemini:
+      batch-size: 6
+      shortlist-size: 20
+      pause-between-batches-ms: 4000
   api-token: ${API_TOKEN:514bd87bcf1d2354432879145cc1d29cb46c8f1c76ae420f39e9463a054f7a43}
   cors:
     allowed-origins: ${EXTENSION_ORIGIN:chrome-extension://REPLACE_ME}

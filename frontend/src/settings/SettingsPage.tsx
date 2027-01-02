@@ -11,6 +11,7 @@ import {
   type Source,
   type WorkMode,
 } from "../types";
+import { SkillPicker, type SkillOption } from "./SkillPicker";
 import { ChipInput } from "./ChipInput";
 import { normalizeForSave, validateSettings } from "./form";
 
@@ -27,6 +28,7 @@ export function SettingsPage({ onAuthLost }: { onAuthLost: () => void }) {
   const [status, setStatus] = useState<Status>({ kind: "loading" });
   const [profile, setProfile] = useState<Profile | null>(null);
   const [prefs, setPrefs] = useState<SearchPreferences | null>(null);
+  const [catalog, setCatalog] = useState<SkillOption[]>([]);
   const [errors, setErrors] = useState<string[]>([]);
   const [saving, setSaving] = useState(false);
   const [savedNote, setSavedNote] = useState(false);
@@ -37,11 +39,13 @@ export function SettingsPage({ onAuthLost }: { onAuthLost: () => void }) {
     Promise.all([
       api<Profile>("GET", "/profile"),
       api<SearchPreferences>("GET", "/search-preferences"),
+      api<SkillOption[]>("GET", "/skills"),
     ])
-      .then(([p, s]) => {
+      .then(([p, s, c]) => {
         if (cancelled) return;
         setProfile(p);
         setPrefs(s);
+        setCatalog(c);
         setStatus({ kind: "ready" });
       })
       .catch((err: unknown) => {
@@ -105,7 +109,12 @@ export function SettingsPage({ onAuthLost }: { onAuthLost: () => void }) {
       <section className={section}>
         <h2 className={heading}>Profile</h2>
         <div className="flex flex-col gap-4">
-          <ChipInput label="Skills" values={profile.skills} onChange={(v) => setP("skills", v)} placeholder="e.g. Java" />
+          <SkillPicker
+            label="Skills"
+            catalog={catalog}
+            values={profile.skills}
+            onChange={(v) => setP("skills", v)}
+          />
           <ChipInput
             label="Target titles"
             values={profile.targetTitles}

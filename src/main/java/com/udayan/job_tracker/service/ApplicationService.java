@@ -42,8 +42,7 @@ public class ApplicationService {
                 cmd.status(), cmd.experience(), cmd.jobType(), now);
         job.addSource(new JobSource(job, MANUAL_SOURCE, sha256(cmd.url()), cmd.url(), now));
 
-        jobs.save(job);
-        return job;
+        return jobs.save(job);
     }
 
     /** Changes a job's status and records it in the history, in one transaction. */

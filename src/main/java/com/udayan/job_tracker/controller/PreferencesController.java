@@ -2,6 +2,7 @@ package com.udayan.job_tracker.controller;
 
 import com.udayan.job_tracker.model.Profile;
 import com.udayan.job_tracker.model.SearchPreferences;
+import com.udayan.job_tracker.model.SkillCatalog;
 import com.udayan.job_tracker.service.PreferencesService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
@@ -24,6 +25,18 @@ public class PreferencesController {
 
     public PreferencesController(PreferencesService service) {
         this.service = service;
+    }
+
+    @GetMapping("/skills")
+    public List<SkillResponse> getSkills() {
+        return service.getSkillCatalog().stream().map(SkillResponse::from).toList();
+    }
+
+    public record SkillResponse(String tag, String label, String category) {
+
+        static SkillResponse from(SkillCatalog s) {
+            return new SkillResponse(s.getTag(), s.getLabel(), s.getCategory());
+        }
     }
 
     @GetMapping("/profile")

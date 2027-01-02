@@ -22,7 +22,7 @@ export class ApiError extends Error {
   }
 }
 
-type Method = "GET" | "PUT" | "PATCH" | "DELETE";
+type Method = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
 
 export async function api<T>(method: Method, path: string, body?: unknown): Promise<T> {
   const token = getStoredToken();
