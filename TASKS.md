@@ -98,6 +98,48 @@ Decided: host on the laptop, reachable from the phone via Tailscale (private net
 - [ ] Remove the `profiles.active: local` line from `application.yaml` if not needed
 - [ ] Rotate the Google service account key
 
+### Code review follow-ups (job feed)
+
+From the review of the feed pipeline. Roughly in priority order.
+
+Security and setup
+
+- [ ] Drop the unused `@Value` on the `ApiTokenFilter` constructor (`SecurityConfig` builds it with `new`)
+
+Tests
+
+- [ ] Unit tests for `RuleScoringService` (skills cap, title match, recency decay)
+- [ ] Tests for `FeedService.selectForToday` (daily limit, dismiss refill) and `FeedProcessor` (retry up to 3 attempts, then FAILED)
+- [ ] Test for `ApiTokenFilter` (missing, wrong, and valid token)
+- [ ] Re-enable Testcontainers so the JPQL queries and Flyway migrations run against Postgres in tests
+- [ ] Add CI that runs `./mvnw test` and `npm run build`
+
+Feed behaviour
+
+- [x] Wire `@EnableScheduling` and a `@Scheduled` refresh using `jobtracker.ingestion.cron` (`FeedScheduler`, daily 08:00)
+- [ ] Later: make the run time and runs per day editable in the UI, stored in preferences, applied without a restart
+- [x] Delete listings older than a month (`ListingCleanupService`, own cron at 03:00; keeps applied and saved; safe because freehire returns only recent postings)
+- [ ] Decide when AI scores are redone after a profile change (currently only listings with no `aiScore` are scored)
+- [ ] Decide whether AI-scored listings should always outrank rule-only ones (`findBestByStatus` orders by "has AI score" first)
+- [ ] Replace string matching for quota errors (`"429"`) with a typed exception or HTTP status check
+- [ ] Check whether must-have and excluded keywords from the design doc are used in scoring
+- [ ] Check how freehire combines several `skills=` values (AND vs OR) and adjust the query if it narrows results
+
+Efficiency
+
+- [ ] `FeedFetcher.storeNew`: replace one existence query per item with a single `IN` query
+- [ ] Remove or use the unused `sources.freehire.page-size` setting; align `max-pages` default (YAML 3, code 5)
+- [ ] Add timeouts and 429 retry/backoff to the freehire `RestClient`
+- [ ] `FeedService.forDay`: move the status filter and sort into the query
+- [ ] `ApplicationQueryService.findAll`: add paging and fetch history and sources without N+1 loads
+
+Build and housekeeping
+
+- [ ] Build the frontend as part of the Maven build (or document `npm run build` before `./mvnw package`)
+- [ ] Untrack `frontend/tsconfig.tsbuildinfo` and add it to `.gitignore`
+- [ ] Update the README (RemoteOK/Adzuna and package layout are out of date)
+- [ ] Check whether `OllamaJobParser` now sends page text to Gemini, and update the README privacy note or pin the parser to Ollama
+
 ### Publishing (later)
 
 - [ ] README with setup steps and design decisions
